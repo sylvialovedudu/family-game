@@ -1,0 +1,72 @@
+/* Reference tokens hold raw values only. Color steps run light to dark as 100 -> 0. */
+
+:root {
+  /* Neutral */
+  --md-ref-color-neutral-100: #ffffff;
+  --md-ref-color-neutral-98: #f6f3ec;
+  --md-ref-color-neutral-96: #f5f1e8;
+  --md-ref-color-neutral-94: #eae7e0;
+  --md-ref-color-neutral-90: #ebe2d1;
+  --md-ref-color-neutral-80: #e2d8cf;
+  --md-ref-color-neutral-60: #bfb5ab;
+  --md-ref-color-neutral-40: #b09991;
+  --md-ref-color-neutral-35: #a9928a;
+  --md-ref-color-neutral-25: #8f7b70;
+  --md-ref-color-neutral-15: #70554a;
+  --md-ref-color-neutral-12: #6c564b;
+  --md-ref-color-neutral-8: #665249;
+
+  /* Coral */
+  --md-ref-color-coral-50: #e2584b;
+  --md-ref-color-coral-48: #de5b47;
+  --md-ref-color-coral-46: #df5a47;
+  --md-ref-color-coral-40: #d0614e;
+  --md-ref-color-coral-20: #9f5749;
+  --md-ref-color-coral-10: #9e4a3f;
+
+  /* Yellow */
+  --md-ref-color-yellow-90: #fef0d6;
+  --md-ref-color-yellow-70: #f1ca4b;
+  --md-ref-color-yellow-68: #f0c954;
+
+  /* Green */
+  --md-ref-color-green-60: #5fb377;
+  --md-ref-color-green-40: #53a068;
+
+  /* Type */
+  --md-ref-font-sans: "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --md-ref-font-400: 400;
+  --md-ref-font-700: 700;
+  --md-ref-size-type-12: 12px;
+  --md-ref-size-type-14: 14px;
+  --md-ref-size-type-16: 16px;
+  --md-ref-size-type-18: 18px;
+  --md-ref-size-type-24: 24px;
+  --md-ref-size-type-28: 28px;
+  --md-ref-size-line-120: 1.2;
+  --md-ref-size-line-145: 1.45;
+  --md-ref-size-line-170: 1.7;
+
+  /* Space / shape / stroke */
+  --md-ref-size-space-4: 4px;
+  --md-ref-size-space-8: 8px;
+  --md-ref-size-space-12: 12px;
+  --md-ref-size-space-16: 16px;
+  --md-ref-size-space-20: 20px;
+  --md-ref-size-space-24: 24px;
+  --md-ref-size-space-32: 32px;
+  --md-ref-size-radius-8: 8px;
+  --md-ref-size-radius-12: 12px;
+  --md-ref-size-radius-16: 16px;
+  --md-ref-size-radius-20: 20px;
+  --md-ref-size-radius-999: 999px;
+  --md-ref-size-stroke-2: 2px;
+  --md-ref-size-stroke-4: 4px;
+  --md-ref-size-control-40: 40px;
+
+  /* Elevation */
+  --md-ref-shadow-raised: 0 18px 40px rgba(80, 50, 40, 0.28);
+  --md-ref-opacity-100: 1;
+  --md-ref-opacity-45: 0.45;
+  --md-ref-motion-duration-0: 0ms;
+}

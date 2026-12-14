@@ -1,0 +1,21 @@
+---
+description: Design-system extraction and governance (design-system-extractor skill)
+alwaysApply: false
+---
+
+Use `skills/design-system-extractor/SKILL.md` for design-system extraction from screenshots, Figma references, rendered UI, native iOS/Android captures/previews/screenshot tests, or project code.
+Read `design-system/SESSION_STATE.md` before continuing existing work.
+Use `design-system/INTEGRATION_REVIEW.md` when reviewing or integrating parallel extraction branches.
+Fill or update `design-system/` and `tokens/` before product UI code.
+For native iOS/Android projects, read `skills/design-system-extractor/references/native-mobile-projects.md`, record native screen/state coverage, and verify source-only Swift/Kotlin/XML through screenshots, previews, screenshot tests, captures, navigation reachability, or user confirmation.
+Maintain token inheritance: ref -> sys -> comp.
+Keep reference color scales ordered as 100 lightest to 0 darkest.
+Record suggested duplicate source reuse/ignore/keep-distinct actions in `DESIGN_EVIDENCE_MAP.md`; count duplicates as separate evidence only after the designer confirms.
+Record suggested near-token merge/keep-distinct actions in `TOKEN_ARCHITECTURE.md`; merge only after a designer confirms on `docs/design-system/review.html` or in the conversation, then apply the decisions with the Review Decision Apply Pass.
+Review similar component candidates before creating new specs; record a suggested merge/variant/keep-distinct/blocked action in `COMPONENT_INVENTORY.md` and write the spec after the designer confirms it.
+Component tokens may reference only system tokens.
+Do not hardcode color, spacing, radius, typography, opacity, shadow, or motion values when tokens exist.
+Apply `design-system/ANTI_AI_STYLE_RULES.md` before UI generation.
+Run `node skills/design-system-extractor/scripts/audit_sources.mjs . --strict`, `node skills/design-system-extractor/scripts/audit_tokens.mjs . --strict`, and `node skills/design-system-extractor/scripts/audit_components.mjs . --strict` after extraction, token, or component changes.
+Run `node skills/design-system-extractor/scripts/generate_docs_html.mjs .` and `node skills/design-system-extractor/scripts/generate_review_html.mjs .` after design-system documentation or review changes.
+Stop and ask before moving from extraction into product implementation.

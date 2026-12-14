@@ -1,7 +1,7 @@
 import { useMediaUrl } from '../useMediaUrl'
 
-export function MediaThumb({ id, alt }: { id: string; alt: string }) {
-  const { url, missing } = useMediaUrl(id)
+export function MediaThumb({ id, alt, publicPath }: { id: string; alt: string; publicPath?: string }) {
+  const { url, missing } = useMediaUrl(id, publicPath)
   return (
     <div className="thumb">
       {url ? <img src={url} alt={alt} /> : <span>{missing ? '找不到檔案' : '讀取中'}</span>}

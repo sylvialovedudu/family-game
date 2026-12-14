@@ -1,0 +1,30 @@
+/* Family game semantics — reference and sys roles built on the shared ref palette. */
+
+:root {
+  --md-ref-color-teal-40: #1f6f6a;
+  --md-ref-color-gold-50: #8d6420;
+  --md-ref-color-gold-90: #f3e2bf;
+  --md-ref-color-danger-30: #9d1230;
+  --md-ref-color-danger-95: #fde8ec;
+  --md-ref-color-ok-40: #1f6b3a;
+  --md-ref-color-ok-95: #e5f4ea;
+  --md-ref-color-stage-0: #1c1612;
+  --md-ref-color-team-1: #b42318;
+  --md-ref-color-team-2: #175cd3;
+  --md-ref-color-team-3: #087443;
+  --md-ref-color-team-4: #b54708;
+
+  --md-sys-color-stage: var(--md-ref-color-stage-0);
+  --md-sys-color-on-stage: var(--md-ref-color-neutral-98);
+  --md-sys-color-teal: var(--md-ref-color-teal-40);
+  --md-sys-color-gold: var(--md-ref-color-gold-50);
+  --md-sys-color-gold-soft: var(--md-ref-color-gold-90);
+  --md-sys-color-danger: var(--md-ref-color-danger-30);
+  --md-sys-color-danger-soft: var(--md-ref-color-danger-95);
+  --md-sys-color-ok: var(--md-ref-color-ok-40);
+  --md-sys-color-ok-soft: var(--md-ref-color-ok-95);
+  --md-sys-color-team-1: var(--md-ref-color-team-1);
+  --md-sys-color-team-2: var(--md-ref-color-team-2);
+  --md-sys-color-team-3: var(--md-ref-color-team-3);
+  --md-sys-color-team-4: var(--md-ref-color-team-4);
+}

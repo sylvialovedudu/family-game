@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System Documentation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --doc-bg: #ffffff;
+      --doc-surface: #ffffff;
+      --doc-surface-subtle: #f5f6f3;
+      --doc-text: #141414;
+      --doc-muted: #60645f;
+      --doc-border: #d7dbd3;
+      --doc-border-strong: #aeb5aa;
+      --doc-accent: #2f5d3a;
+      --doc-code-bg: #f0f2ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--doc-bg);
+      color: var(--doc-text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--doc-accent); }
+    .layout {
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-right: 1px solid var(--doc-border);
+      background: var(--doc-surface);
+    }
+    main {
+      width: min(1160px, 100%);
+      padding: 34px 32px 72px;
+    }
+    .brand {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      margin: 0 0 4px;
+    }
+    .subtitle {
+      color: var(--doc-muted);
+      font-size: 13px;
+      margin: 0 0 24px;
+    }
+    nav a {
+      display: block;
+      padding: 7px 0;
+      color: var(--doc-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    nav a:hover { color: var(--doc-text); }
+    .language-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+    }
+    .language-nav button {
+      appearance: none;
+      border: 1px solid var(--doc-border);
+      border-radius: 6px;
+      background: var(--doc-surface);
+      padding: 6px 12px;
+      color: var(--doc-muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .language-nav button:hover,
+    .language-nav button:focus-visible {
+      color: var(--doc-text);
+      border-color: var(--doc-border-strong);
+    }
+    .language-nav button[aria-selected="true"] {
+      background: var(--doc-surface-subtle);
+      border-color: var(--doc-border-strong);
+      color: var(--doc-text);
+    }
+    .hero {
+      padding: 0 0 24px;
+      border-bottom: 1px solid var(--doc-border);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      max-width: 760px;
+      font-size: 34px;
+      line-height: 1.12;
+      margin: 0 0 12px;
+      letter-spacing: 0;
+    }
+    .hero p {
+      max-width: 820px;
+      margin: 0;
+      color: var(--doc-muted);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .pill {
+      border: 1px solid var(--doc-border);
+      background: var(--doc-surface);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--doc-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0;
+      border-bottom: 1px solid var(--doc-border);
+      margin-bottom: 8px;
+    }
+    .stat {
+      padding: 14px 18px 16px;
+      border-right: 1px solid var(--doc-border);
+    }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: 0; }
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat span {
+      color: var(--doc-muted);
+      font-size: 13px;
+    }
+    .panel {
+      padding: 24px 0;
+      background: transparent;
+      border-top: 1px solid var(--doc-border);
+      margin: 0;
+      overflow: hidden;
+    }
+    .panel h1, .panel h2, .panel h3, .panel h4 {
+      letter-spacing: 0;
+      line-height: 1.15;
+      margin-top: 0;
+    }
+    .panel h1 { font-size: 30px; }
+    .panel h2 { font-size: 23px; margin-top: 26px; }
+    .panel h3 { font-size: 18px; margin-top: 22px; }
+    .panel p, .panel li { color: var(--doc-text); }
+    .muted { color: var(--doc-muted); }
+    .source {
+      display: inline-block;
+      color: var(--doc-muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    code {
+      background: var(--doc-code-bg);
+      border-radius: 5px;
+      padding: 2px 5px;
+      font-size: 0.92em;
+    }
+    pre {
+      overflow: auto;
+      padding: 16px;
+      border-radius: 8px;
+      background: #1d211b;
+      color: #f5f7f2;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--doc-border);
+      border-radius: 6px;
+      margin: 16px 0;
+    }
+    .doc-image {
+      display: block;
+      max-width: min(220px, 100%);
+      max-height: 160px;
+      margin: 4px 0;
+      border: 1px solid var(--doc-border);
+      border-radius: 6px;
+      background: var(--doc-surface);
+      object-fit: contain;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--doc-border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: var(--doc-surface-subtle);
+      color: var(--doc-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .swatch {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--doc-border);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    @media (max-width: 860px) {
+      .layout { display: block; }
+      aside {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--doc-border);
+      }
+      main { padding: 24px 16px 56px; }
+      .grid { grid-template-columns: 1fr; }
+      .stat,
+      .stat + .stat,
+      .stat:last-child {
+        border-right: 0;
+        border-top: 1px solid var(--doc-border);
+        padding: 14px 0;
+      }
+      .hero { padding-bottom: 20px; }
+      .panel { padding: 22px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="brand" data-i18n="brand">Design System</p>
+      <p class="subtitle" data-i18n="subtitle">Generated documentation</p>
+      <div class="language-nav" role="tablist" aria-label="Language">
+        <button type="button" role="tab" data-language-button="zh-Hant" aria-selected="false">繁中</button>
+        <button type="button" role="tab" data-language-button="en" aria-selected="true">EN</button>
+        <button type="button" role="tab" data-language-button="ja" aria-selected="false">日本語</button>
+      </div>
+      <nav>
+        <a href="#overview" data-i18n="navOverview">Overview</a><a href="#tokens" data-i18n="navTokens">Tokens</a><a href="review.html" data-i18n="navReviewQueue">Review Queue</a><a href="#doc-design-system-kickstart-md" data-i18n="docKickstart">Kickstart</a><a href="#doc-session-state-md" data-i18n="docSessionState">Session State</a><a href="#doc-integration-review-md" data-i18n="docIntegrationReview">Integration Review</a><a href="#doc-design-evidence-map-md" data-i18n="docEvidenceMap">Evidence Map</a><a href="#doc-design-principles-md" data-i18n="docDesignPrinciples">Design Principles</a><a href="#doc-design-elements-md" data-i18n="docDesignElements">Design Elements</a><a href="#doc-token-architecture-md" data-i18n="docTokenArchitecture">Token Architecture</a><a href="#doc-component-inventory-md" data-i18n="docComponentInventory">Component Inventory</a><a href="#doc-component-spec-template-md" data-i18n="docComponentSpecTemplate">Component Spec Template</a><a href="#doc-interaction-states-md" data-i18n="docInteractionStates">Interaction States</a><a href="#doc-page-composition-rules-md" data-i18n="docPageComposition">Page Composition</a><a href="#doc-anti-ai-style-rules-md" data-i18n="docAntiAiStyleRules">Anti-AI Style Rules</a><a href="#doc-components-dialog-md" data-i18n-template="component" data-i18n-name="Dialog">Component: Dialog</a><a href="#doc-components-primary-button-md" data-i18n-template="component" data-i18n-name="Primary Button">Component: Primary Button</a>
+      </nav>
+    </aside>
+    <main>
+      <section class="hero" id="overview">
+        <h1 data-i18n="heroTitle">Design System Documentation</h1>
+        <p data-i18n="heroLead" data-i18n-html="true">This static reference was generated from <code>design-system/</code> Markdown files and <code>tokens/</code> CSS custom properties.</p>
+        <div class="meta">
+          <span class="pill"><span data-i18n="pillGenerated">Generated</span> 2026-12-05T05:28:55.013Z</span>
+          <span class="pill">14 <span data-i18n="pillDocuments">documents</span></span>
+          <span class="pill">136 <span data-i18n="pillTokens">tokens</span></span>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Documentation summary">
+        <div class="stat"><strong>14</strong><span data-i18n="statDocuments">Design-system documents</span></div>
+        <div class="stat"><strong>136</strong><span data-i18n="statTokens">Total tokens</span></div>
+        <div class="stat"><strong>55</strong><span data-i18n="statTokenRef">Reference tokens</span></div>
+        <div class="stat"><strong>52</strong><span data-i18n="statTokenSys">System tokens</span></div>
+        <div class="stat"><strong>29</strong><span data-i18n="statTokenComp">Component tokens</span></div>
+        <div class="stat"><strong>0</strong><span data-i18n="statMissing">Missing expected docs</span></div>
+      </section>
+
+      <section id="tokens">
+        <section class="panel" id="ref">
+    <h2 data-i18n="tokenRef">Reference Tokens</h2>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th data-i18n="tokenColumnName">Token</th>
+        <th data-i18n="tokenColumnValue">Value</th>
+        <th data-i18n="tokenColumnResolved">Resolved</th>
+      </tr></thead>
+      <tbody><tr>
+        <td><code>--md-ref-color-neutral-100</code></td>
+        <td><code>#ffffff</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-98</code></td>
+        <td><code>#f6f3ec</code></td>
+        <td><span class="swatch" style="background:#f6f3ec"></span><code>#f6f3ec</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-96</code></td>
+        <td><code>#f5f1e8</code></td>
+        <td><span class="swatch" style="background:#f5f1e8"></span><code>#f5f1e8</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-94</code></td>
+        <td><code>#eae7e0</code></td>
+        <td><span class="swatch" style="background:#eae7e0"></span><code>#eae7e0</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-90</code></td>
+        <td><code>#ebe2d1</code></td>
+        <td><span class="swatch" style="background:#ebe2d1"></span><code>#ebe2d1</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-80</code></td>
+        <td><code>#e2d8cf</code></td>
+        <td><span class="swatch" style="background:#e2d8cf"></span><code>#e2d8cf</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-60</code></td>
+        <td><code>#bfb5ab</code></td>
+        <td><span class="swatch" style="background:#bfb5ab"></span><code>#bfb5ab</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-40</code></td>
+        <td><code>#b09991</code></td>
+        <td><span class="swatch" style="background:#b09991"></span><code>#b09991</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-35</code></td>
+        <td><code>#a9928a</code></td>
+        <td><span class="swatch" style="background:#a9928a"></span><code>#a9928a</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-25</code></td>
+        <td><code>#8f7b70</code></td>
+        <td><span class="swatch" style="background:#8f7b70"></span><code>#8f7b70</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-15</code></td>
+        <td><code>#70554a</code></td>
+        <td><span class="swatch" style="background:#70554a"></span><code>#70554a</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-12</code></td>
+        <td><code>#6c564b</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-8</code></td>
+        <td><code>#665249</code></td>
+        <td><span class="swatch" style="background:#665249"></span><code>#665249</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-coral-50</code></td>
+        <td><code>#e2584b</code></td>
+        <td><span class="swatch" style="background:#e2584b"></span><code>#e2584b</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-coral-48</code></td>
+        <td><code>#de5b47</code></td>
+        <td><span class="swatch" style="background:#de5b47"></span><code>#de5b47</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-coral-46</code></td>
+        <td><code>#df5a47</code></td>
+        <td><span class="swatch" style="background:#df5a47"></span><code>#df5a47</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-coral-40</code></td>
+        <td><code>#d0614e</code></td>
+        <td><span class="swatch" style="background:#d0614e"></span><code>#d0614e</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-coral-20</code></td>
+        <td><code>#9f5749</code></td>
+        <td><span class="swatch" style="background:#9f5749"></span><code>#9f5749</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-coral-10</code></td>
+        <td><code>#9e4a3f</code></td>
+        <td><span class="swatch" style="background:#9e4a3f"></span><code>#9e4a3f</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-yellow-90</code></td>
+        <td><code>#fef0d6</code></td>
+        <td><span class="swatch" style="background:#fef0d6"></span><code>#fef0d6</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-yellow-70</code></td>
+        <td><code>#f1ca4b</code></td>
+        <td><span class="swatch" style="background:#f1ca4b"></span><code>#f1ca4b</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-yellow-68</code></td>
+        <td><code>#f0c954</code></td>
+        <td><span class="swatch" style="background:#f0c954"></span><code>#f0c954</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-green-60</code></td>
+        <td><code>#5fb377</code></td>
+        <td><span class="swatch" style="background:#5fb377"></span><code>#5fb377</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-green-40</code></td>
+        <td><code>#53a068</code></td>
+        <td><span class="swatch" style="background:#53a068"></span><code>#53a068</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-sans</code></td>
+        <td><code>&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Hiragino Sans&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, sans-serif</code></td>
+        <td><code>&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Hiragino Sans&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, sans-serif</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-400</code></td>
+        <td><code>400</code></td>
+        <td><code>400</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-700</code></td>
+        <td><code>700</code></td>
+        <td><code>700</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-type-12</code></td>
+        <td><code>12px</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-type-14</code></td>
+        <td><code>14px</code></td>
+        <td><code>14px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-type-16</code></td>
+        <td><code>16px</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-type-18</code></td>
+        <td><code>18px</code></td>
+        <td><code>18px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-type-24</code></td>
+        <td><code>24px</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-type-28</code></td>
+        <td><code>28px</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-line-120</code></td>
+        <td><code>1.2</code></td>
+        <td><code>1.2</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-line-145</code></td>
+        <td><code>1.45</code></td>
+        <td><code>1.45</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-line-170</code></td>
+        <td><code>1.7</code></td>
+        <td><code>1.7</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-space-4</code></td>
+        <td><code>4px</code></td>
+        <td><code>4px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-space-8</code></td>
+        <td><code>8px</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-space-12</code></td>
+        <td><code>12px</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-space-16</code></td>
+        <td><code>16px</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-space-20</code></td>
+        <td><code>20px</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-space-24</code></td>
+        <td><code>24px</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-space-32</code></td>
+        <td><code>32px</code></td>
+        <td><code>32px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-radius-8</code></td>
+        <td><code>8px</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-radius-12</code></td>
+        <td><code>12px</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-radius-16</code></td>
+        <td><code>16px</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-radius-20</code></td>
+        <td><code>20px</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-radius-999</code></td>
+        <td><code>999px</code></td>
+        <td><code>999px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-stroke-2</code></td>
+        <td><code>2px</code></td>
+        <td><code>2px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-stroke-4</code></td>
+        <td><code>4px</code></td>
+        <td><code>4px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-control-40</code></td>
+        <td><code>40px</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-shadow-raised</code></td>
+        <td><code>0 18px 40px rgba(80, 50, 40, 0.28)</code></td>
+        <td><code>0 18px 40px rgba(80, 50, 40, 0.28)</code></td>
+      </tr><tr>
+        <td><code>--md-ref-opacity-100</code></td>
+        <td><code>1</code></td>
+        <td><code>1</code></td>
+      </tr><tr>
+        <td><code>--md-ref-opacity-45</code></td>
+        <td><code>0.45</code></td>
+        <td><code>0.45</code></td>
+      </tr><tr>
+        <td><code>--md-ref-motion-duration-0</code></td>
+        <td><code>0ms</code></td>
+        <td><code>0ms</code></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+<section class="panel" id="sys">
+    <h2 data-i18n="tokenSys">System Tokens</h2>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th data-i18n="tokenColumnName">Token</th>
+        <th data-i18n="tokenColumnValue">Value</th>
+        <th data-i18n="tokenColumnResolved">Resolved</th>
+      </tr></thead>
+      <tbody><tr>
+        <td><code>--md-sys-color-primary</code></td>
+        <td><code>var(--md-ref-color-coral-46)</code></td>
+        <td><span class="swatch" style="background:#df5a47"></span><code>#df5a47</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-primary</code></td>
+        <td><code>var(--md-ref-color-neutral-100)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-secondary</code></td>
+        <td><code>var(--md-ref-color-yellow-70)</code></td>
+        <td><span class="swatch" style="background:#f1ca4b"></span><code>#f1ca4b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-secondary</code></td>
+        <td><code>var(--md-ref-color-neutral-12)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-tertiary</code></td>
+        <td><code>var(--md-ref-color-green-40)</code></td>
+        <td><span class="swatch" style="background:#53a068"></span><code>#53a068</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-tertiary</code></td>
+        <td><code>var(--md-ref-color-neutral-100)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-background</code></td>
+        <td><code>var(--md-ref-color-neutral-35)</code></td>
+        <td><span class="swatch" style="background:#a9928a"></span><code>#a9928a</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-background</code></td>
+        <td><code>var(--md-ref-color-neutral-100)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-surface</code></td>
+        <td><code>var(--md-ref-color-neutral-98)</code></td>
+        <td><span class="swatch" style="background:#f6f3ec"></span><code>#f6f3ec</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-surface</code></td>
+        <td><code>var(--md-ref-color-neutral-12)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-surface-variant</code></td>
+        <td><code>var(--md-ref-color-neutral-96)</code></td>
+        <td><span class="swatch" style="background:#f5f1e8"></span><code>#f5f1e8</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-surface-variant</code></td>
+        <td><code>var(--md-ref-color-neutral-12)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-surface-container</code></td>
+        <td><code>var(--md-ref-color-neutral-100)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-surface-container</code></td>
+        <td><code>var(--md-ref-color-neutral-12)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-surface-container-high</code></td>
+        <td><code>var(--md-ref-color-neutral-94)</code></td>
+        <td><span class="swatch" style="background:#eae7e0"></span><code>#eae7e0</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-surface-container-high</code></td>
+        <td><code>var(--md-ref-color-neutral-12)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-inverse</code></td>
+        <td><code>var(--md-ref-color-neutral-12)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-inverse</code></td>
+        <td><code>var(--md-ref-color-neutral-98)</code></td>
+        <td><span class="swatch" style="background:#f6f3ec"></span><code>#f6f3ec</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-outline</code></td>
+        <td><code>var(--md-ref-color-neutral-15)</code></td>
+        <td><span class="swatch" style="background:#70554a"></span><code>#70554a</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-outline-variant</code></td>
+        <td><code>var(--md-ref-color-neutral-60)</code></td>
+        <td><span class="swatch" style="background:#bfb5ab"></span><code>#bfb5ab</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-success</code></td>
+        <td><code>var(--md-ref-color-green-40)</code></td>
+        <td><span class="swatch" style="background:#53a068"></span><code>#53a068</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-success</code></td>
+        <td><code>var(--md-ref-color-neutral-100)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-warning</code></td>
+        <td><code>var(--md-ref-color-yellow-70)</code></td>
+        <td><span class="swatch" style="background:#f1ca4b"></span><code>#f1ca4b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-warning</code></td>
+        <td><code>var(--md-ref-color-neutral-12)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-sys-font-family</code></td>
+        <td><code>var(--md-ref-font-sans)</code></td>
+        <td><code>&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Hiragino Sans&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, sans-serif</code></td>
+      </tr><tr>
+        <td><code>--md-sys-font-weight-regular</code></td>
+        <td><code>var(--md-ref-font-400)</code></td>
+        <td><code>400</code></td>
+      </tr><tr>
+        <td><code>--md-sys-font-weight-bold</code></td>
+        <td><code>var(--md-ref-font-700)</code></td>
+        <td><code>700</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-type-label</code></td>
+        <td><code>var(--md-ref-size-type-12)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-type-body</code></td>
+        <td><code>var(--md-ref-size-type-14)</code></td>
+        <td><code>14px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-type-title</code></td>
+        <td><code>var(--md-ref-size-type-16)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-type-headline</code></td>
+        <td><code>var(--md-ref-size-type-18)</code></td>
+        <td><code>18px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-type-display</code></td>
+        <td><code>var(--md-ref-size-type-24)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-type-brand</code></td>
+        <td><code>var(--md-ref-size-type-28)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-line-tight</code></td>
+        <td><code>var(--md-ref-size-line-120)</code></td>
+        <td><code>1.2</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-line-body</code></td>
+        <td><code>var(--md-ref-size-line-170)</code></td>
+        <td><code>1.7</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-line-ui</code></td>
+        <td><code>var(--md-ref-size-line-145)</code></td>
+        <td><code>1.45</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-space-xs</code></td>
+        <td><code>var(--md-ref-size-space-4)</code></td>
+        <td><code>4px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-space-sm</code></td>
+        <td><code>var(--md-ref-size-space-8)</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-space-md</code></td>
+        <td><code>var(--md-ref-size-space-12)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-space-lg</code></td>
+        <td><code>var(--md-ref-size-space-16)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-space-xl</code></td>
+        <td><code>var(--md-ref-size-space-24)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-space-2xl</code></td>
+        <td><code>var(--md-ref-size-space-32)</code></td>
+        <td><code>32px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-radius-sm</code></td>
+        <td><code>var(--md-ref-size-radius-8)</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-radius-md</code></td>
+        <td><code>var(--md-ref-size-radius-12)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-radius-lg</code></td>
+        <td><code>var(--md-ref-size-radius-20)</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-radius-full</code></td>
+        <td><code>var(--md-ref-size-radius-999)</code></td>
+        <td><code>999px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-stroke-sm</code></td>
+        <td><code>var(--md-ref-size-stroke-2)</code></td>
+        <td><code>2px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-stroke-lg</code></td>
+        <td><code>var(--md-ref-size-stroke-4)</code></td>
+        <td><code>4px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-control</code></td>
+        <td><code>var(--md-ref-size-control-40)</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-shadow-raised</code></td>
+        <td><code>var(--md-ref-shadow-raised)</code></td>
+        <td><code>0 18px 40px rgba(80, 50, 40, 0.28)</code></td>
+      </tr><tr>
+        <td><code>--md-sys-opacity-disabled</code></td>
+        <td><code>var(--md-ref-opacity-45)</code></td>
+        <td><code>0.45</code></td>
+      </tr><tr>
+        <td><code>--md-sys-motion-instant</code></td>
+        <td><code>var(--md-ref-motion-duration-0)</code></td>
+        <td><code>0ms</code></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+<section class="panel" id="comp">
+    <h2 data-i18n="tokenComp">Component Tokens</h2>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th data-i18n="tokenColumnName">Token</th>
+        <th data-i18n="tokenColumnValue">Value</th>
+        <th data-i18n="tokenColumnResolved">Resolved</th>
+      </tr></thead>
+      <tbody><tr>
+        <td><code>--md-comp-button-color-primary-container-default</code></td>
+        <td><code>var(--md-sys-color-primary)</code></td>
+        <td><span class="swatch" style="background:#df5a47"></span><code>#df5a47</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-primary-container-hovered</code></td>
+        <td><code>var(--md-sys-color-primary)</code></td>
+        <td><span class="swatch" style="background:#df5a47"></span><code>#df5a47</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-primary-container-pressed</code></td>
+        <td><code>var(--md-sys-color-primary)</code></td>
+        <td><span class="swatch" style="background:#df5a47"></span><code>#df5a47</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-primary-container-disabled</code></td>
+        <td><code>var(--md-sys-color-outline-variant)</code></td>
+        <td><span class="swatch" style="background:#bfb5ab"></span><code>#bfb5ab</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-primary-label-default</code></td>
+        <td><code>var(--md-sys-color-on-primary)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-primary-label-disabled</code></td>
+        <td><code>var(--md-sys-color-on-surface)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-primary-border-default</code></td>
+        <td><code>var(--md-sys-color-outline)</code></td>
+        <td><span class="swatch" style="background:#70554a"></span><code>#70554a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-size-primary-corner-default</code></td>
+        <td><code>var(--md-sys-size-radius-md)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-size-primary-padding-default</code></td>
+        <td><code>var(--md-sys-size-space-lg)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-size-primary-height-default</code></td>
+        <td><code>var(--md-sys-size-control)</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-size-primary-label-default</code></td>
+        <td><code>var(--md-sys-size-type-title)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-size-primary-stroke-default</code></td>
+        <td><code>var(--md-sys-size-stroke-sm)</code></td>
+        <td><code>2px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-secondary-container-default</code></td>
+        <td><code>var(--md-sys-color-surface-container)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-secondary-container-hovered</code></td>
+        <td><code>var(--md-sys-color-surface-container-high)</code></td>
+        <td><span class="swatch" style="background:#eae7e0"></span><code>#eae7e0</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-secondary-label-default</code></td>
+        <td><code>var(--md-sys-color-on-surface)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-color-secondary-border-default</code></td>
+        <td><code>var(--md-sys-color-outline)</code></td>
+        <td><span class="swatch" style="background:#70554a"></span><code>#70554a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-size-secondary-corner-default</code></td>
+        <td><code>var(--md-sys-size-radius-md)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-button-size-secondary-height-default</code></td>
+        <td><code>var(--md-sys-size-control)</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-color-header-container-default</code></td>
+        <td><code>var(--md-sys-color-primary)</code></td>
+        <td><span class="swatch" style="background:#df5a47"></span><code>#df5a47</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-color-header-label-default</code></td>
+        <td><code>var(--md-sys-color-on-primary)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-color-body-container-default</code></td>
+        <td><code>var(--md-sys-color-surface)</code></td>
+        <td><span class="swatch" style="background:#f6f3ec"></span><code>#f6f3ec</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-color-body-label-default</code></td>
+        <td><code>var(--md-sys-color-on-surface)</code></td>
+        <td><span class="swatch" style="background:#6c564b"></span><code>#6c564b</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-color-scrim-container-default</code></td>
+        <td><code>var(--md-sys-color-background)</code></td>
+        <td><span class="swatch" style="background:#a9928a"></span><code>#a9928a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-color-border-default</code></td>
+        <td><code>var(--md-sys-color-outline)</code></td>
+        <td><span class="swatch" style="background:#70554a"></span><code>#70554a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-size-corner-default</code></td>
+        <td><code>var(--md-sys-size-radius-lg)</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-size-stroke-default</code></td>
+        <td><code>var(--md-sys-size-stroke-lg)</code></td>
+        <td><code>4px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-size-padding-default</code></td>
+        <td><code>var(--md-sys-size-space-xl)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-shadow-container-default</code></td>
+        <td><code>var(--md-sys-shadow-raised)</code></td>
+        <td><code>0 18px 40px rgba(80, 50, 40, 0.28)</code></td>
+      </tr><tr>
+        <td><code>--md-comp-dialog-size-title-default</code></td>
+        <td><code>var(--md-sys-size-type-headline)</code></td>
+        <td><code>18px</code></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+      </section>
+
+      
+      <section class="panel" id="doc-design-system-kickstart-md">
+      <span class="source">DESIGN_SYSTEM_KICKSTART.md</span>
+      <h1 id="doc-design-system-kickstart-md-design-system-extraction-kickstart">Design System Extraction Kickstart</h1>
+<p>Extract a reusable design-system specification from the provided references.</p>
+<p>Do not implement product screens yet. Do not scaffold app routes yet. Do not invent a landing page.</p>
+<h2 id="doc-design-system-kickstart-md-references">References</h2>
+<ul><li>GACHAGO production screenshots (tier 2): 籤筒設定 list dialog, 說明 help dialog, marketing catalog.</li><li>Family game Vite app (tier 4 rendered / tier 6 code): captured home and empty library; classified contradictory and ignored for token promotion.</li><li>No Figma file. No native app.</li></ul>
+<h2 id="doc-design-system-kickstart-md-required-order">Required Order</h2>
+<ol><li>Fill <code>DESIGN_EVIDENCE_MAP.md</code>, record source fingerprints, and record a suggested action for each duplicate source candidate.</li><li>For vibe-coded projects, complete the route/state manifest, run rendered UI capture when possible, and classify demo-only, unused, dead-code, capture-blocked, auth-blocked, contradictory, or out-of-scope sources before raising confidence.</li><li>For native app projects, complete the native screen/state manifest, run native capture/preview/screenshot-test capture when possible, and classify native-source-only, native-capture-blocked, native-contradictory, or out-of-scope sources before raising confidence.</li><li>Fill <code>DESIGN_PRINCIPLES.md</code>.</li><li>Fill <code>DESIGN_ELEMENTS.md</code>.</li><li>Fill <code>TOKEN_ARCHITECTURE.md</code>, record a suggested action for each group of near tokens, then fill <code>tokens/</code> with the near values kept as separate tokens.</li><li>Fill <code>COMPONENT_INVENTORY.md</code>, including reusable typographic/text-lockup candidates, and record a suggested action for each similar component candidate, with a marked screenshot of both sides.</li><li>Extract at least one primary component token spec into <code>design-system/components/</code>. For graphic/editorial-heavy references, this may be a high-value typographic lockup instead of an interactive UI control.</li><li>Fill <code>PAGE_COMPOSITION_RULES.md</code>, <code>INTERACTION_STATES.md</code>, and <code>ANTI_AI_STYLE_RULES.md</code>.</li><li>Generate <code>docs/design-system/index.html</code> and <code>docs/design-system/review.html</code>.</li><li>Run strict source, token, and component audits. Rows that only wait for the designer's confirmation fail them by design; report those as waiting, not as defects.</li><li>For collaborative branch or PR work, update <code>INTEGRATION_REVIEW.md</code>.</li><li>Update <code>SESSION_STATE.md</code>.</li><li>Stop, say how many review items are waiting on <code>docs/design-system/review.html</code>, and ask the user what to do next. A suggestion becomes a decision only when the designer confirms it there or in the conversation.</li></ol>
+<h2 id="doc-design-system-kickstart-md-boundary">Boundary</h2>
+<p>This package defines design-system rules and tokens. Product implementation begins only after the user approves the checkpoint.</p>
+<h2 id="doc-design-system-kickstart-md-this-run">This run</h2>
+<p>GACHAGO screenshots are the source of truth. Family game was captured and then ignored for tokens. Extracted components: <code>primary-button</code>, <code>dialog</code>.</p>
+    </section>
+<section class="panel" id="doc-session-state-md">
+      <span class="source">SESSION_STATE.md</span>
+      <h1 id="doc-session-state-md-design-system-session-state">Design System Session State</h1>
+<p>Update this file at every checkpoint.</p>
+<h2 id="doc-session-state-md-current-stage">Current Stage</h2>
+<ul><li>Stage: Checkpoint after initial extraction</li><li>Last updated: 2026-12-05</li><li>AI tool / model: Cursor Grok 4.6</li><li>Report Language: en (English)</li></ul>
+<h2 id="doc-session-state-md-completed-outputs">Completed Outputs</h2>
+<ul><li>[x] DESIGN_EVIDENCE_MAP.md</li><li>[x] INTEGRATION_REVIEW.md</li><li>[x] DESIGN_PRINCIPLES.md</li><li>[x] DESIGN_ELEMENTS.md</li><li>[x] TOKEN_ARCHITECTURE.md</li><li>[x] COMPONENT_INVENTORY.md</li><li>[x] design-system/components/*.md component token specs</li><li>[x] INTERACTION_STATES.md</li><li>[x] PAGE_COMPOSITION_RULES.md</li><li>[x] ANTI_AI_STYLE_RULES.md</li><li>[x] tokens/tokens-ref.css</li><li>[x] tokens/tokens-sys.css</li><li>[x] tokens/tokens-comp.css</li><li>[x] docs/design-system/index.html</li><li>[x] docs/design-system/review.html</li></ul>
+<h2 id="doc-session-state-md-key-design-decisions">Key Design Decisions</h2>
+<div class="table-wrap"><table><thead><tr><th>Decision</th><th>Evidence</th><th>Files updated</th></tr></thead><tbody><tr><td>Report language English</td><td>User selected English on first run</td><td>SESSION_STATE.md</td></tr><tr><td>Naming order prefix &gt; category &gt; component &gt; role &gt; variant &gt; target &gt; state</td><td>Default recorded</td><td>TOKEN_ARCHITECTURE.md</td></tr><tr><td>GACHAGO production screenshots are the token source of truth</td><td>EV-11, SRC-GCG-01..03</td><td>DESIGN_EVIDENCE_MAP.md, tokens</td></tr><tr><td>Family game is a contradictory vibe prototype; do not promote its CSS</td><td>EV-10, CAP-FG-01</td><td>DESIGN_EVIDENCE_MAP.md vibe review</td></tr><tr><td>Extract primary-button and dialog first</td><td>EV-01, EV-05</td><td>components/primary-button.md, dialog.md</td></tr></tbody></table></div>
+<h2 id="doc-session-state-md-token-layers-changed">Token Layers Changed</h2>
+<ul><li>Reference: GACHAGO measured palettes (neutral, coral, yellow, green), type, space, radius, stroke, shadow</li><li>System: primary coral, secondary mustard, tertiary green, paper surfaces, outline, type roles</li><li>Component: primary-button and dialog slots with explicit <code>default</code> states</li></ul>
+<h2 id="doc-session-state-md-source-duplicate-review">Source Duplicate Review</h2>
+<ul><li>Duplicate source candidates found: 2</li><li>Suggested actions waiting for the designer: keep distinct (SRC-GCG-02 vs 01; SRC-FG-02 vs 01)</li><li>Developer decisions recorded in <code>DESIGN_EVIDENCE_MAP.md</code>: none yet</li><li>Source fingerprints recorded: yes (sha256 for images; route+viewport for captures)</li></ul>
+<h2 id="doc-session-state-md-vibe-project-intake">Vibe Project Intake</h2>
+<ul><li>Applies: yes (Family game)</li><li>Route/state manifest: yes</li><li>Rendered UI capture pass: yes</li><li>App / Storybook command: <code>node_modules/.bin/vite --host 127.0.0.1 --port 5173</code></li><li>Local URL: http://127.0.0.1:5173/</li><li>Rendered routes or stories covered: home (390, 1440), library empty (390, 768)</li><li>Screenshots captured or supplied: design-system/assets/rendered-captures/</li><li>Capture assets path: design-system/assets/rendered-captures/</li><li>Capture blockers: play and results require imported questions</li><li>DOM/CSS inspection result: Family game <code>--color-cinnabar #c4452d</code>, 68px controls, 16px radius, PingFang/Songti</li><li>Keep/ignore decisions recorded in <code>DESIGN_EVIDENCE_MAP.md</code>: ignore for GACHAGO token promotion</li><li>Demo-only / unused / dead-code / capture-blocked / auth-blocked / contradictory sources found: contradictory CSS; capture-blocked play/results; no Storybook</li><li>Confidence impact: Family game does not raise GACHAGO token confidence</li></ul>
+<h2 id="doc-session-state-md-native-app-intake">Native App Intake</h2>
+<ul><li>Applies: no</li></ul>
+<h2 id="doc-session-state-md-token-review">Token Review</h2>
+<ul><li>Near token candidates found: 29 pairs (6 color, 23 number)</li><li>Suggested actions waiting for the designer: 8 token review items on the review page</li><li>Designer-confirmed decisions recorded in <code>TOKEN_ARCHITECTURE.md</code>: none yet</li></ul>
+<h2 id="doc-session-state-md-component-similarity-review">Component Similarity Review</h2>
+<ul><li>Similar component candidates found: 3</li><li>Suggested actions waiting for the designer: all keep distinct</li><li>Developer decisions recorded in <code>COMPONENT_INVENTORY.md</code>: none yet</li><li>Visual comparison assets: design-system/assets/component-review/</li></ul>
+<h2 id="doc-session-state-md-collaboration-review">Collaboration Review</h2>
+<ul><li>Active branches / PRs: none</li><li>Integrator / reviewer: n/a</li><li>Integration decisions recorded in <code>INTEGRATION_REVIEW.md</code>: not started</li><li>Blocked items: none</li><li>Final integration result: not started</li></ul>
+<h2 id="doc-session-state-md-open-questions">Open Questions</h2>
+<ul><li>Confirm near-token merges (cream page vs modal paper; coral JPEG variants; brown ink cluster).</li><li>Confirm keep-distinct for stripe pair, chips vs tabs, catalog rows vs list rows, Family game vs GACHAGO buttons.</li><li>Licensed GACHAGO wordmark/mascot font is unknown; <code>--md-ref-font-sans</code> is a fallback.</li><li>Omikuji rank dot colors are data colors, not yet tokenized.</li><li>Focus-visible for GACHAGO is unevidenced.</li><li>Play/result Family game routes remain uncaptured.</li></ul>
+<h2 id="doc-session-state-md-verification">Verification</h2>
+<ul><li>Source audit mode: strict</li><li>Source audit result: fail by design — 2 duplicate-source rows await designer confirmation; no missing fingerprints</li><li>Token audit mode: strict</li><li>Token audit result: fail by design — 29 near pairs await confirmation; no layer/naming/scale defects</li><li>Component audit mode: strict</li><li>Component audit result: fail by design — 3 similarity rows await confirmation; visual refs present; 2 specs extracted</li></ul>
+<h2 id="doc-session-state-md-generated-documentation">Generated Documentation</h2>
+<ul><li>HTML docs: docs/design-system/index.html</li><li>HTML docs UI locale: en</li><li>Review page: docs/design-system/review.html</li><li>Review items waiting for the designer: 13</li></ul>
+<h2 id="doc-session-state-md-recommended-next-prompt">Recommended Next Prompt</h2>
+<p>Open docs/design-system/review.html, confirm or adjust the 13 suggestions, paste the exported prompt back so the Review Decision Apply Pass can run. Or ask to expand tabs, list-row, or help-article next.</p>
+    </section>
+<section class="panel" id="doc-integration-review-md">
+      <span class="source">INTEGRATION_REVIEW.md</span>
+      <h1 id="doc-integration-review-md-integration-review">Integration Review</h1>
+<p>Use this file when multiple contributors extract sources, tokens, or components on separate branches or PRs for the same design-system package.</p>
+<h2 id="doc-integration-review-md-integration-round">Integration Round</h2>
+<ul><li>Target branch:</li><li>Integration branch:</li><li>Integrator / reviewer:</li><li>Started:</li><li>Completed:</li><li>Result: <code>not started</code></li></ul>
+<h2 id="doc-integration-review-md-branch-pr-queue">Branch / PR Queue</h2>
+<div class="table-wrap"><table><thead><tr><th>Branch / PR</th><th>Owner</th><th>Scope</th><th>Files touched</th><th>Evidence status</th><th>Token status</th><th>Component status</th><th>Docs status</th><th>Audit status</th><th>Reviewer decision</th><th>Follow-up</th></tr></thead><tbody></tbody></table></div>
+<p>Reviewer decision values: <code>merge</code>, <code>request changes</code>, <code>blocked</code>, <code>superseded</code>, <code>defer</code>.</p>
+<h2 id="doc-integration-review-md-cross-branch-decisions">Cross-Branch Decisions</h2>
+<p>Use this table when two branches overlap in source evidence, token candidates, component identity, naming, or generated outputs.</p>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Branches / PRs</th><th>Overlap</th><th>Decision (<code>merge</code> / <code>make variant</code> / <code>keep distinct</code> / <code>reuse existing source</code> / <code>ignore duplicate</code> / <code>blocked</code>)</th><th>Rationale</th><th>Files updated</th><th>Confirmed by</th></tr></thead><tbody></tbody></table></div>
+<h2 id="doc-integration-review-md-merge-log">Merge Log</h2>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Branch / PR</th><th>Commit / SHA</th><th>Reviewer</th><th>Decision</th><th>Audits run</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+<h2 id="doc-integration-review-md-blocked-items">Blocked Items</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Blocking question</th><th>Needed decision</th><th>Owner</th><th>Target date</th></tr></thead><tbody></tbody></table></div>
+<h2 id="doc-integration-review-md-final-integration-checklist">Final Integration Checklist</h2>
+<ul><li>[ ] Every branch or PR has a queue row and reviewer decision.</li><li>[ ] Duplicate source decisions are recorded in <code>DESIGN_EVIDENCE_MAP.md</code>.</li><li>[ ] Near-token decisions are recorded in <code>TOKEN_ARCHITECTURE.md</code>.</li><li>[ ] Similar component decisions are recorded in <code>COMPONENT_INVENTORY.md</code>.</li><li>[ ] Component specs changed in this integration have component fingerprints.</li><li>[ ] Token inheritance remains <code>ref -&gt; sys -&gt; comp</code>.</li><li>[ ] Generated HTML docs were regenerated after source conflicts were resolved.</li><li>[ ] Strict source, token, and component audits passed or blockers are recorded.</li></ul>
+    </section>
+<section class="panel" id="doc-design-evidence-map-md">
+      <span class="source">DESIGN_EVIDENCE_MAP.md</span>
+      <h1 id="doc-design-evidence-map-md-design-evidence-map">Design Evidence Map</h1>
+<p>Use this file to trace design decisions back to source evidence.</p>
+<h2 id="doc-design-evidence-map-md-source-inventory">Source Inventory</h2>
+<p>Evidence tier ranks the source's authority: <code>1</code> production Figma/component library, <code>2</code> production screenshots, <code>3</code> native simulator/emulator/device captures, <code>4</code> rendered project UI, <code>5</code> native preview/screenshot-test captures, <code>6</code> prototype code, <code>7</code> descriptive prompt. When a new source's tier outranks the tiers behind existing decisions, run the Late-Arriving Authoritative Source Pass instead of treating it as supplementary evidence.</p>
+<div class="table-wrap"><table><thead><tr><th>Source ID</th><th>Type</th><th>Evidence tier</th><th>Path / URL / Node</th><th>Source fingerprint</th><th>Screen or state</th><th>Notes</th><th>Confidence</th></tr></thead><tbody><tr><td>SRC-GCG-01</td><td>image</td><td>2</td><td>design-system/assets/source-screenshots/gachago-kuji-list-modal.png</td><td>sha256:5686218c011557c90fedb3eda01bf04812c96a7be5114bac05531e4cb6b2825d</td><td>GACHAGO in-game dialog / 籤筒設定 / list tab selected / row hover</td><td>Production game UI. Primary source for dialog, tabs, list, buttons.</td><td>High</td></tr><tr><td>SRC-GCG-02</td><td>image</td><td>2</td><td>design-system/assets/source-screenshots/gachago-help-modal.jpg</td><td>sha256:f853240efbfdd867db9c9df836a65023cacfdc1f08d6d4917a8ce602425669c3</td><td>GACHAGO in-game dialog / 說明 / article body</td><td>Same dialog chrome; typography and long-form reading.</td><td>High</td></tr><tr><td>SRC-GCG-03</td><td>image</td><td>2</td><td>design-system/assets/source-screenshots/gachago-marketing-home.jpg</td><td>sha256:66b9a57fd82dff3ccee047f50f27a82d661a827786cea2107cf2271789b59924</td><td>gachago.com marketing catalog / desktop tall crop</td><td>Brand wordmark, chips, product rows, promo banners. JPEG is noisy.</td><td>Medium</td></tr><tr><td>SRC-FG-VIBE</td><td>vibe-project</td><td>6</td><td>/Users/sylvialeung/Family game</td><td>path:family-game#vite-react</td><td>Family game prototype workspace</td><td>Separate product. Captured as reference only; not mixed into GACHAGO tokens.</td><td>Low</td></tr><tr><td>SRC-FG-01</td><td>rendered-project</td><td>4</td><td>http://127.0.0.1:5173/</td><td>route:/ viewport:1440x900 state:home-default capture:design-system/assets/rendered-captures/family-game-home-default-1440x900.png cmd:vite --port 5173</td><td>Family game home / default teams</td><td>Browser view rendered narrower than requested 1440.</td><td>Medium</td></tr><tr><td>SRC-FG-02</td><td>rendered-project</td><td>4</td><td>http://127.0.0.1:5173/</td><td>route:/ viewport:390x844 state:home-default capture:design-system/assets/rendered-captures/family-game-home-default-390x844.png cmd:vite --port 5173</td><td>Family game home / mobile</td><td>Stacked host layout.</td><td>Medium</td></tr><tr><td>SRC-FG-03</td><td>rendered-project</td><td>4</td><td>http://127.0.0.1:5173/</td><td>route:/ viewport:390x844 state:library-empty capture:design-system/assets/rendered-captures/family-game-library-empty-390x844.png cmd:vite --port 5173</td><td>Family game library / empty form</td><td>Empty question bank.</td><td>Medium</td></tr><tr><td>SRC-FG-04</td><td>rendered-project</td><td>4</td><td>http://127.0.0.1:5173/</td><td>route:/ viewport:768x1024 state:library-empty capture:design-system/assets/rendered-captures/family-game-library-empty-768x1024.png cmd:vite --port 5173</td><td>Family game library / tablet</td><td>Same form, wider fields.</td><td>Medium</td></tr><tr><td>SRC-FG-CSS</td><td>project-code</td><td>6</td><td>src/styles/global.css</td><td>path:src/styles/global.css#tokens</td><td>Family game authored CSS variables</td><td>Authored prototype tokens. Classified contradictory vs GACHAGO.</td><td>Low</td></tr><tr><td>SRC-FG-BTN</td><td>project-code</td><td>6</td><td>src/components/Button.tsx</td><td>path:src/components/Button.tsx#Button</td><td>Family game Button variants</td><td>Used on rendered home/library.</td><td>Low</td></tr><tr><td>SRC-PROMPT</td><td>prompt</td><td>7</td><td>user chat 2026-12-05</td><td>prompt:extract-from-gachago-screenshots-plus-family-game-capture</td><td>Request</td><td>User supplied GACHAGO screenshots and asked to capture Family game.</td><td>High</td></tr></tbody></table></div>
+<h2 id="doc-design-evidence-map-md-source-duplicate-review">Source Duplicate Review</h2>
+<p>Use this table when two screenshots, graphic/brand exports, Figma nodes, routes, or other exports are exact duplicates or visually/functionally very close. Record the decision before counting both as separate evidence.</p>
+<div class="table-wrap"><table><thead><tr><th>Candidate source</th><th>Duplicate of</th><th>Match type</th><th>Fingerprint / normalized key</th><th>Suggested action</th><th>Developer decision</th><th>Rationale</th></tr></thead><tbody><tr><td>SRC-GCG-02</td><td>SRC-GCG-01</td><td>near visual / same chrome</td><td>in-game coral dialog + striped table HUD</td><td>keep distinct</td><td></td><td>Shared HUD and dialog shell, different inner pattern (list vs article). Count chrome once; count body patterns separately after confirmation.</td></tr><tr><td>SRC-FG-02</td><td>SRC-FG-01</td><td>same route, different viewport</td><td>route:/ home-default</td><td>keep distinct</td><td></td><td>Responsive captures of the same screen; not pixel duplicates.</td></tr></tbody></table></div>
+<h2 id="doc-design-evidence-map-md-vibe-project-scope-review">Vibe Project Scope Review</h2>
+<p>Use this table when the input is an AI-generated or vibe-coded project. Record whether project evidence is rendered, screenshot, storybook, token-used, component-used, demo-only, unused, dead-code, capture-blocked, auth-blocked, contradictory, or out-of-scope before it influences confidence.</p>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Classification</th><th>Visible in rendered UI</th><th>Token/component used</th><th>Keep / ignore decision</th><th>Rationale</th></tr></thead><tbody><tr><td>Family game home / library captures</td><td>rendered</td><td>yes</td><td>Button, panel, fields</td><td>ignore for GACHAGO token promotion</td><td>Different product character (serif display, ticket shadow, 68px controls). Keep as comparison only.</td></tr><tr><td>src/styles/global.css</td><td>contradictory</td><td>yes (Family game only)</td><td><code>--color-cinnabar</code> <code>#c4452d</code> vs GACHAGO <code>#df5a47</code></td><td>ignore</td><td>Authored Family game palette must not overwrite measured GACHAGO coral.</td></tr><tr><td>src/components/Button.tsx</td><td>component-used</td><td>yes</td><td><code>.btn.primary</code></td><td>ignore</td><td>Family game button is a similarity-review candidate, not a GACHAGO spec.</td></tr><tr><td>Storybook</td><td>unused</td><td>no</td><td>none</td><td>ignore</td><td>No Storybook in the repo.</td></tr><tr><td>Play / result screens</td><td>capture-blocked</td><td>no</td><td>PlayBits, Scoreboard</td><td>ignore</td><td>Empty question bank; play routes not reachable without user media.</td></tr></tbody></table></div>
+<h2 id="doc-design-evidence-map-md-native-app-project-review">Native App Project Review</h2>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Classification</th><th>Visible in native capture / screenshot / preview</th><th>Token / component / resource used</th><th>Keep / ignore decision</th><th>Rationale</th></tr></thead><tbody></tbody></table></div>
+<p>Not applicable.</p>
+<h2 id="doc-design-evidence-map-md-route-state-manifest">Route / State Manifest</h2>
+<div class="table-wrap"><table><thead><tr><th>Route or story</th><th>Viewport</th><th>State</th><th>Render command</th><th>Screenshot path</th><th>Source files</th><th>Capture status</th><th>Keep / ignore</th><th>Notes</th></tr></thead><tbody><tr><td>/ home</td><td>1440x900</td><td>default / 2 teams</td><td><code>node_modules/.bin/vite --host 127.0.0.1 --port 5173</code></td><td>design-system/assets/rendered-captures/family-game-home-default-1440x900.png</td><td>App.tsx, HomeScreen.tsx, global.css</td><td>captured</td><td>ignore</td><td>Emulation did not fill 1440; layout still stacked.</td></tr><tr><td>/ home</td><td>390x844</td><td>default / 2 teams</td><td>vite :5173</td><td>design-system/assets/rendered-captures/family-game-home-default-390x844.png</td><td>HomeScreen.tsx</td><td>captured</td><td>ignore</td><td>Mobile host UI.</td></tr><tr><td>/ library</td><td>390x844</td><td>empty form / TVB tab</td><td>click 匯入題目</td><td>design-system/assets/rendered-captures/family-game-library-empty-390x844.png</td><td>LibraryScreen.tsx</td><td>captured</td><td>ignore</td><td>Empty state.</td></tr><tr><td>/ library</td><td>768x1024</td><td>empty form</td><td>vite :5173</td><td>design-system/assets/rendered-captures/family-game-library-empty-768x1024.png</td><td>LibraryScreen.tsx</td><td>captured</td><td>ignore</td><td>Tablet.</td></tr><tr><td>/ picture play</td><td>390x844</td><td>in-round</td><td>n/a</td><td>—</td><td>PicturePlayScreen.tsx</td><td>capture-blocked</td><td>ignore</td><td>Needs imported questions.</td></tr><tr><td>/ song play</td><td>390x844</td><td>in-round</td><td>n/a</td><td>—</td><td>SongPlayScreen.tsx</td><td>capture-blocked</td><td>ignore</td><td>Needs imported songs.</td></tr><tr><td>/ results</td><td>390x844</td><td>scores</td><td>n/a</td><td>—</td><td>ResultScreen.tsx</td><td>capture-blocked</td><td>ignore</td><td>Needs a finished round.</td></tr></tbody></table></div>
+<h2 id="doc-design-evidence-map-md-native-screen-state-manifest">Native Screen / State Manifest</h2>
+<div class="table-wrap"><table><thead><tr><th>Platform</th><th>Screen or component</th><th>Source entrypoint</th><th>Device / viewport</th><th>State</th><th>Render/capture command</th><th>Screenshot path</th><th>Source files</th><th>Capture status</th><th>Keep / ignore</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+<p>Not applicable.</p>
+<h2 id="doc-design-evidence-map-md-rendered-ui-capture-attempts">Rendered UI Capture Attempts</h2>
+<div class="table-wrap"><table><thead><tr><th>Capture ID</th><th>Route or story</th><th>Viewport</th><th>State</th><th>URL</th><th>Screenshot path</th><th>DOM/CSS inspected</th><th>Source files linked</th><th>Status</th><th>Confidence impact</th></tr></thead><tbody><tr><td>CAP-FG-01</td><td>/ home</td><td>1440x900</td><td>default</td><td>http://127.0.0.1:5173/</td><td>design-system/assets/rendered-captures/family-game-home-default-1440x900.png</td><td>yes: <code>--color-bg #f3eadc</code>, primary button <code>rgb(196,69,45)</code>, radius 16px, min-height 68px</td><td>global.css, Button.tsx, HomeScreen.tsx</td><td>captured</td><td>Confirms Family game is a different token set.</td></tr><tr><td>CAP-FG-02</td><td>/ home</td><td>390x844</td><td>default</td><td>http://127.0.0.1:5173/</td><td>design-system/assets/rendered-captures/family-game-home-default-390x844.png</td><td>yes</td><td>HomeScreen.tsx</td><td>captured</td><td>Mobile stacking.</td></tr><tr><td>CAP-FG-03</td><td>/ library</td><td>390x844</td><td>empty</td><td>http://127.0.0.1:5173/</td><td>design-system/assets/rendered-captures/family-game-library-empty-390x844.png</td><td>visual</td><td>LibraryScreen.tsx</td><td>captured</td><td>Empty + native file input.</td></tr><tr><td>CAP-FG-04</td><td>/ library</td><td>768x1024</td><td>empty</td><td>http://127.0.0.1:5173/</td><td>design-system/assets/rendered-captures/family-game-library-empty-768x1024.png</td><td>visual</td><td>LibraryScreen.tsx</td><td>captured</td><td>Wider form.</td></tr><tr><td>CAP-FG-05</td><td>/ picture</td><td>—</td><td>in-round</td><td>http://127.0.0.1:5173/</td><td>—</td><td>no</td><td>PicturePlayScreen.tsx</td><td>capture-blocked</td><td>No questions in local store.</td></tr></tbody></table></div>
+<h2 id="doc-design-evidence-map-md-native-ui-capture-attempts">Native UI Capture Attempts</h2>
+<div class="table-wrap"><table><thead><tr><th>Capture ID</th><th>Platform</th><th>Screen/component</th><th>Device</th><th>OS/API</th><th>Orientation</th><th>State</th><th>Command</th><th>Screenshot path</th><th>Source files linked</th><th>Status</th><th>Confidence impact</th></tr></thead><tbody></tbody></table></div>
+<p>Not applicable.</p>
+<h2 id="doc-design-evidence-map-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source ID</th><th>Region</th><th>Observed pattern</th><th>Design decision</th><th>Affected output</th><th>Confidence</th></tr></thead><tbody><tr><td>EV-01</td><td>SRC-GCG-01</td><td>Dialog header band</td><td>Saturated coral bar, white title 籤筒設定, white close X, no extra iconography</td><td>Primary fill is coral; on-primary is white; dialog header is a solid primary slab</td><td><code>--md-sys-color-primary</code>, dialog header tokens, primary-button</td><td>High</td></tr><tr><td>EV-02</td><td>SRC-GCG-01</td><td>Tab row under header</td><td>Selected 列表 sits on mustard yellow; siblings on white; brown labels; yellow tab tucks under the coral header</td><td>Tabs are attached, not floating chips; selected = secondary yellow</td><td>tabs (planned), <code>--md-sys-color-secondary</code></td><td>High</td></tr><tr><td>EV-03</td><td>SRC-GCG-01</td><td>Modal body</td><td>Warm cream field, brown outline ~4px, large corner radius, drop shadow, faint floor reflection</td><td>Surface is paper cream, not pure white; dialog is outlined not glass</td><td><code>--md-sys-color-surface</code>, dialog tokens</td><td>High</td></tr><tr><td>EV-04</td><td>SRC-GCG-01</td><td>List rows</td><td>Flat rows, dotted dividers, left status dots, right 5/5 counts, one row gray wash + cursor</td><td>Lists are not cards; hover is a full-row tint</td><td>list-row (planned), <code>--md-sys-color-surface-container-high</code></td><td>High</td></tr><tr><td>EV-05</td><td>SRC-GCG-01</td><td>Footer actions</td><td>White 取消 with brown outline beside filled coral 確定; equal width; rounded rectangles</td><td>Primary + secondary pair; primary is filled coral</td><td>primary-button, secondary-button</td><td>High</td></tr><tr><td>EV-06</td><td>SRC-GCG-01</td><td>Game HUD</td><td>Diagonal mauve stripes, round peach icon buttons, coral PRO pill</td><td>Playfield is striped mauve; chrome is circular</td><td><code>--md-sys-color-background</code>, icon-button (planned), badge (planned)</td><td>High</td></tr><tr><td>EV-07</td><td>SRC-GCG-02</td><td>Article stack</td><td>Bold brown title 大亂鬥, long brown body ~1.7 line-height, coral 主要特色, disc bullets</td><td>Help content is editorial inside the same dialog</td><td>help-article lockup (planned), <code>--md-sys-size-line-body</code></td><td>High</td></tr><tr><td>EV-08</td><td>SRC-GCG-03</td><td>Catalog</td><td>Cream page, GACHAGO! wordmark + mascot, filter chips, outlined white product rows, NEW flag, dungeon/duel banners</td><td>Marketing uses outlined rows and pill filters on cream, not SaaS cards</td><td>product-card, chip, brand-wordmark, promo-banner</td><td>Medium</td></tr><tr><td>EV-09</td><td>SRC-GCG-03</td><td>Promo banners</td><td>Brick/cream Dungeon vs green checker Duel</td><td>Accent green is promotional, not a second primary</td><td><code>--md-sys-color-tertiary</code></td><td>Medium</td></tr><tr><td>EV-10</td><td>CAP-FG-01</td><td>Computed <code>.btn.primary</code></td><td>Family game cinnabar <code>#c4452d</code>, 68px height, 16px radius, serif display</td><td>Do not merge Family game tokens into GACHAGO</td><td>vibe intake ignore, similarity review</td><td>High</td></tr><tr><td>EV-11</td><td>SRC-PROMPT</td><td>User request</td><td>Extract from GACHAGO screenshots; capture Family game as reference</td><td>GACHAGO screenshots are the design-system source of truth</td><td>SESSION_STATE, principles</td><td>High</td></tr></tbody></table></div>
+    </section>
+<section class="panel" id="doc-design-principles-md">
+      <span class="source">DESIGN_PRINCIPLES.md</span>
+      <h1 id="doc-design-principles-md-design-principles">Design Principles</h1>
+<p>Write exactly 5-7 principles extracted from the references.</p>
+<p>Each principle must include:</p>
+<ul><li>observed evidence</li><li>implementation rule</li><li>do / don't guidance</li></ul>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Principle</th><th>Evidence</th><th>Implementation rule</th><th>Do</th><th>Don't</th></tr></thead><tbody><tr><td>1</td><td>Paper over glass</td><td>EV-03, EV-08: cream <code>#f6f3ec</code> dialogs and <code>#f5f1e8</code> marketing canvas, chunky brown outlines, no blur</td><td>Every major surface is warm paper with a brown outline. Overlay dialogs sit on the playfield, not on a dim glass scrim.</td><td>Use <code>--md-sys-color-surface</code> and <code>--md-sys-color-outline</code>.</td><td>Do not add glassmorphism, dark modal scrims, or cool gray cards.</td></tr><tr><td>2</td><td>Coral does the talking</td><td>EV-01, EV-05, EV-06: headers, 確定, PRO pill share one coral</td><td>One saturated coral is the only primary action and chrome accent. Secondary actions stay white/outline.</td><td>Map primary fill to <code>--md-sys-color-primary</code> and on-color to white.</td><td>Do not tint the whole UI coral or invent extra reds for each screen.</td></tr><tr><td>3</td><td>Attached chrome, not floating widgets</td><td>EV-02: mustard selected tab is welded under the coral header; EV-04: list rows share one cream panel</td><td>Tabs, titles, and lists compose inside one outlined dialog. Selected pieces change fill, they do not lift off.</td><td>Keep tab bars flush to the header; keep rows divider-separated.</td><td>Do not turn each row into its own card or float tabs as detached pills inside the dialog.</td></tr><tr><td>4</td><td>Playful outline weight</td><td>EV-03, EV-06, EV-08: 3–4px brown strokes on dialogs, HUD circles, and catalog rows</td><td>Stroke is a character device. Prefer <code>--md-sys-size-stroke-lg</code> on shells and <code>--md-sys-size-stroke-sm</code> on inner chips.</td><td>Draw shells with visible brown lines and full-round dots.</td><td>Do not replace outlines with hairline gray borders or Material elevation-only cards.</td></tr><tr><td>5</td><td>Compact CJK density</td><td>EV-04, EV-07: tight list rows, 12–16px type, long Traditional Chinese body with generous line-height only in articles</td><td>Operational lists stay dense. Reading surfaces gain line-height, not horizontal padding.</td><td>Use <code>--md-sys-size-type-body</code> and <code>--md-sys-size-line-ui</code> in lists; <code>--md-sys-size-line-body</code> in help copy.</td><td>Do not inflate padding to look “premium” or switch to Latin-first display serifs for UI labels.</td></tr><tr><td>6</td><td>Mascot geometry</td><td>EV-06, EV-08: round HUD buttons, round status dots, round mascot, pill PRO/NEW</td><td>Circles and stadium pills mark people, status, and badges. Rectangles with 12–20px corners mark actions and dialogs.</td><td>Use <code>--md-sys-size-radius-full</code> for dots/pills and <code>--md-sys-size-radius-md</code> for buttons.</td><td>Do not squircle everything or use sharp 2px corners.</td></tr><tr><td>7</td><td>Two products, one extraction</td><td>EV-10, EV-11: Family game is serif, ticket-shadow, 68px controls; GACHAGO is rounded gothic, coral, compact</td><td>This package encodes GACHAGO. Family game remains a captured prototype, not a token source.</td><td>Follow GACHAGO evidence for tokens.</td><td>Do not average Family game cinnabar/serif into GACHAGO coral/rounded UI.</td></tr></tbody></table></div>
+    </section>
+<section class="panel" id="doc-design-elements-md">
+      <span class="source">DESIGN_ELEMENTS.md</span>
+      <h1 id="doc-design-elements-md-design-elements">Design Elements</h1>
+<h2 id="doc-design-elements-md-color-system">Color System</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Recommended value</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>Primary / coral</td><td><code>--md-ref-color-coral-46</code> <code>#df5a47</code></td><td>Dialog headers, confirm, PRO</td><td>EV-01, EV-05</td></tr><tr><td>On primary</td><td><code>--md-ref-color-neutral-100</code></td><td>Title, close, confirm label</td><td>EV-01</td></tr><tr><td>Secondary / mustard</td><td><code>--md-ref-color-yellow-70</code> <code>#f1ca4b</code></td><td>Selected tab</td><td>EV-02</td></tr><tr><td>Tertiary / green</td><td><code>--md-ref-color-green-40</code> <code>#53a068</code></td><td>Duel banner</td><td>EV-09</td></tr><tr><td>Surface</td><td><code>--md-ref-color-neutral-98</code> <code>#f6f3ec</code></td><td>Dialog body, help article</td><td>EV-03</td></tr><tr><td>Canvas (marketing)</td><td><code>--md-ref-color-neutral-96</code> <code>#f5f1e8</code></td><td>Catalog page</td><td>EV-08</td></tr><tr><td>Playfield</td><td><code>--md-ref-color-neutral-35</code> <code>#a9928a</code> plus <code>--md-ref-color-neutral-40</code> stripe</td><td>In-game backdrop</td><td>EV-06</td></tr><tr><td>Ink</td><td><code>--md-ref-color-neutral-12</code> <code>#6c564b</code></td><td>Titles, list labels, body</td><td>EV-04, EV-07</td></tr><tr><td>Muted ink</td><td><code>--md-ref-color-neutral-25</code> <code>#8f7b70</code></td><td>Helper captions, counts</td><td>EV-04</td></tr><tr><td>Outline</td><td><code>--md-ref-color-neutral-15</code> <code>#70554a</code></td><td>Dialog and button stroke</td><td>EV-03</td></tr><tr><td>Hover wash</td><td><code>--md-ref-color-neutral-94</code> <code>#eae7e0</code></td><td>List row hover</td><td>EV-04</td></tr><tr><td>Status dots</td><td>red / orange / yellow / blue / green / pink as data colors, not semantic UI</td><td>Omikuji ranks</td><td>EV-04; keep as planned data tokens, not mixed into primary</td></tr></tbody></table></div>
+<p>Document palette families with <code>100</code> as the lightest step and <code>0</code> as the darkest step. Note any close colors that need a merge/keep-distinct decision in <code>TOKEN_ARCHITECTURE.md</code>.</p>
+<h2 id="doc-design-elements-md-typography">Typography</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Font / weight / size guidance</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>UI sans</td><td>Rounded gothic CJK; fallback <code>--md-ref-font-sans</code></td><td>All chrome</td><td>EV-01–EV-08; no licensed webfont in sources</td></tr><tr><td>Regular</td><td>400</td><td>Body, helper, counts</td><td>EV-07</td></tr><tr><td>Bold</td><td>700</td><td>Dialog titles, article H1/H2, confirm</td><td>EV-01, EV-07</td></tr><tr><td>Label</td><td>12px</td><td>Helper, counts, chip text</td><td>EV-04, EV-08</td></tr><tr><td>Body</td><td>14px / 1.7 in articles, 1.45 in lists</td><td>Help copy, list names</td><td>EV-07</td></tr><tr><td>Title</td><td>16px</td><td>Tabs, button labels</td><td>EV-02, EV-05</td></tr><tr><td>Headline</td><td>18px</td><td>Dialog header, section 主要特色</td><td>EV-01, EV-07</td></tr><tr><td>Display</td><td>24px</td><td>Article title 大亂鬥</td><td>EV-07</td></tr><tr><td>Brand</td><td>28px heavy rounded</td><td>GACHAGO! wordmark</td><td>EV-08</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-typographic-composition-text-lockups">Typographic Composition / Text Lockups</h2>
+<p>Document recurring text groupings separately from atomic typography. Include slot order, hierarchy, scale relationship, spacing, alignment, max line length, line-break behavior, color pairing, and language/script behavior.</p>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Slots</th><th>Composition rule</th><th>Evidence / rationale</th><th>Component candidate</th></tr></thead><tbody><tr><td>Dialog title</td><td>iconless title + close</td><td>Title centered or start-aligned in coral bar; close trailing</td><td>EV-01</td><td>dialog</td></tr><tr><td>List row</td><td>status dot + name + count</td><td>Single line, name start, count end, tabular counts</td><td>EV-04</td><td>list-row</td></tr><tr><td>Help article</td><td>title / body / section heading / bullets</td><td>Title 24px bold; body 14px 1.7; section heading coral; bullets disc</td><td>EV-07</td><td>help-article</td></tr><tr><td>Product row</td><td>illustration + title + one-line blurb</td><td>Title brown bold; blurb muted; illustration 48–64px</td><td>EV-08</td><td>product-card</td></tr><tr><td>Brand lockup</td><td>mascot + GACHAGO!</td><td>Centered, mascot above wordmark</td><td>EV-08</td><td>brand-wordmark</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-shape-and-corners">Shape And Corners</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Value</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>Chip / small control</td><td>8px</td><td>Filter chips</td><td>EV-08</td></tr><tr><td>Button</td><td>12px</td><td>取消 / 確定</td><td>EV-05</td></tr><tr><td>Dialog / catalog row</td><td>16–20px</td><td>Modal and product rows</td><td>EV-03, EV-08</td></tr><tr><td>Pill / dot</td><td>999px</td><td>PRO, NEW, status, HUD</td><td>EV-06, EV-08</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-spacing-and-density">Spacing And Density</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Value</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>XS 4px</td><td><code>--md-sys-size-space-xs</code></td><td>Dot to label</td><td>EV-04</td></tr><tr><td>SM 8px</td><td><code>--md-sys-size-space-sm</code></td><td>Chip gap</td><td>EV-08</td></tr><tr><td>MD 12px</td><td><code>--md-sys-size-space-md</code></td><td>Button pair gap, tab gap</td><td>EV-02, EV-05</td></tr><tr><td>LG 16px</td><td><code>--md-sys-size-space-lg</code></td><td>Dialog inset, row padding</td><td>EV-03</td></tr><tr><td>XL 24px</td><td><code>--md-sys-size-space-xl</code></td><td>Article title to body</td><td>EV-07</td></tr><tr><td>2XL 32px</td><td><code>--md-sys-size-space-2xl</code></td><td>Catalog section gaps</td><td>EV-08</td></tr><tr><td>Control height</td><td>40px</td><td>Dialog buttons</td><td>EV-05</td></tr></tbody></table></div>
+<p>Record close spacing, sizing, type, radius, opacity, or motion values that need developer confirmation before becoming separate reference tokens.</p>
+<h2 id="doc-design-elements-md-elevation-and-depth">Elevation And Depth</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Value</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>Dialog shadow</td><td><code>--md-sys-shadow-raised</code></td><td>Modal over playfield</td><td>EV-03</td></tr><tr><td>Floor reflection</td><td>soft fade under dialog</td><td>In-game only</td><td>EV-01</td></tr><tr><td>Ticket offset</td><td>Family game only</td><td>Not in GACHAGO</td><td>EV-10; ignore</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-iconography-and-imagery">Iconography And Imagery</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Guidance</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>Status</td><td>Solid color dots, not icons, for ranks</td><td>EV-04</td></tr><tr><td>HUD</td><td>Sticker-like circular buttons with simple glyphs</td><td>EV-06</td></tr><tr><td>Catalog</td><td>Hand-drawn mascot and toy illustrations, thick outlines</td><td>EV-08</td></tr><tr><td>Close</td><td>White × in header, not a trailing text button</td><td>EV-01</td></tr><tr><td>Cursor</td><td>Large white pointer with brown outline (game overlay)</td><td>EV-01, EV-07</td></tr></tbody></table></div>
+    </section>
+<section class="panel" id="doc-token-architecture-md">
+      <span class="source">TOKEN_ARCHITECTURE.md</span>
+      <h1 id="doc-token-architecture-md-token-architecture">Token Architecture</h1>
+<p>Document the token layers, prefixes, naming model, and audit rules for this package.</p>
+<h2 id="doc-token-architecture-md-prefixes">Prefixes</h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Prefix</th><th>Responsibility</th></tr></thead><tbody><tr><td>Reference</td><td><code>--md-ref-*</code></td><td>Raw values only</td></tr><tr><td>System</td><td><code>--md-sys-*</code></td><td>Shared semantic roles</td></tr><tr><td>Component</td><td><code>--md-comp-*</code></td><td>Component and region slots</td></tr></tbody></table></div>
+<h2 id="doc-token-architecture-md-naming-order">Naming Order</h2>
+<p>Order: prefix &gt; category &gt; component &gt; role &gt; variant &gt; target &gt; state Source: recorded Default state: default CSS name: path segments joined with <code>-</code> (<code>md/comp/button/color/primary/container/hovered</code> → <code>--md-comp-button-color-primary-container-hovered</code>)</p>
+<div class="table-wrap"><table><thead><tr><th>Slot</th><th>Layers</th><th>Values</th></tr></thead><tbody><tr><td>prefix</td><td>ref, sys, comp</td><td>md</td></tr><tr><td>category</td><td>ref, sys, comp</td><td>ref, sys, comp</td></tr><tr><td>component</td><td>comp</td><td>button, dialog</td></tr><tr><td>role</td><td>ref, sys, comp</td><td>color, font, size, spacing, shadow, opacity, motion</td></tr><tr><td>variant</td><td>ref, sys, comp</td><td>neutral, coral, yellow, green, primary, on-primary, secondary, on-secondary, tertiary, on-tertiary, background, on-background, surface, on-surface, surface-variant, on-surface-variant, surface-container, on-surface-container, surface-container-high, on-surface-container-high, inverse, on-inverse, outline, outline-variant, success, on-success, warning, on-warning, sans, type, space, radius, stroke, control, line, family, weight, raised, disabled, instant, header, body, scrim, title</td></tr><tr><td>target</td><td>sys, comp</td><td>container, label, corner, padding, border, height, overlay, heading, stroke</td></tr><tr><td>state</td><td>ref, sys, comp</td><td>100, 98, 96, 94, 90, 80, 70, 68, 60, 50, 48, 46, 40, 35, 25, 20, 15, 12, 10, 8, 4, 2, 0, 400, 700, 120, 145, 170, 999, xs, sm, md, lg, xl, 2xl, regular, bold, label, body, title, headline, display, brand, tight, ui, full, default, hovered, pressed, disabled</td></tr></tbody></table></div>
+<p>Examples:</p>
+<ul><li><code>--md-ref-color-neutral-98</code></li><li><code>--md-sys-color-primary</code></li><li><code>--md-comp-button-color-primary-container-default</code></li></ul>
+<h2 id="doc-token-architecture-md-inheritance">Inheritance</h2>
+<pre><code data-lang="txt">component token -&gt; system token -&gt; reference value</code></pre>
+<h2 id="doc-token-architecture-md-reference-color-scale">Reference Color Scale</h2>
+<p>Use numeric palette steps from light to dark:</p>
+<pre><code data-lang="txt">100 -&gt; 0</code></pre>
+<ul><li><code>100</code> is the lightest visible step in a palette family.</li><li><code>0</code> is the darkest visible step in a palette family.</li><li>Higher numbers must be visually lighter than lower numbers in the same family.</li><li>Semantic color names belong in <code>sys</code>, not <code>ref</code>.</li></ul>
+<h2 id="doc-token-architecture-md-layer-rules">Layer Rules</h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Allowed</th><th>Forbidden</th></tr></thead><tbody><tr><td>Reference</td><td>raw color steps, sizes, weights, radius, opacity</td><td>semantic roles, component names</td></tr><tr><td>System</td><td>shared roles, foreground/background pairs, spacing roles</td><td>component anatomy</td></tr><tr><td>Component</td><td>component slots and states</td><td>raw values, direct reference values</td></tr></tbody></table></div>
+<h2 id="doc-token-architecture-md-near-token-decisions">Near Token Decisions</h2>
+<p>Use this table when reference tokens are visually or numerically close. Write one row per group of close values, and one row per outcome when a group mixes keeps and merges.</p>
+<div class="table-wrap"><table><thead><tr><th>Candidates</th><th>Provenance</th><th>Difference</th><th>Suggested action</th><th>Decision</th><th>Rationale</th><th>Confirmed by</th></tr></thead><tbody><tr><td><code>--md-ref-color-neutral-98</code> (<code>#f6f3ec</code>) <code>--md-ref-color-neutral-96</code> (<code>#f5f1e8</code>)</td><td>measured, measured</td><td>cream modal body vs marketing page canvas; deltaE small</td><td>merge into <code>--md-ref-color-neutral-98</code></td><td></td><td>Same warm paper family; marketing crop is noisier JPEG of a slightly yellower wash.</td><td></td></tr><tr><td><code>--md-ref-color-neutral-94</code> (<code>#eae7e0</code>) <code>--md-ref-color-neutral-90</code> (<code>#ebe2d1</code>)</td><td>measured, measured</td><td>list hover vs marketing footer</td><td>keep distinct</td><td></td><td>Hover is a cool gray wash on the modal list; footer is a warmer beige band.</td><td></td></tr><tr><td><code>--md-ref-color-neutral-40</code> (<code>#b09991</code>) <code>--md-ref-color-neutral-35</code> (<code>#a9928a</code>)</td><td>measured, measured</td><td>two stripe tones in the game backdrop</td><td>keep distinct</td><td></td><td>Diagonal stripe pattern uses two adjacent mauves on purpose.</td><td></td></tr><tr><td><code>--md-ref-color-neutral-15</code> (<code>#70554a</code>) <code>--md-ref-color-neutral-12</code> (<code>#6c564b</code>) <code>--md-ref-color-neutral-8</code> (<code>#665249</code>)</td><td>measured, measured, measured</td><td>outline vs body ink vs darker ink samples</td><td>merge into <code>--md-ref-color-neutral-12</code></td><td></td><td>Screenshot sampling of brown type, outline, and labels land in the same ink cluster.</td><td></td></tr><tr><td><code>--md-ref-color-coral-50</code> (<code>#e2584b</code>) <code>--md-ref-color-coral-48</code> (<code>#de5b47</code>) <code>--md-ref-color-coral-46</code> (<code>#df5a47</code>)</td><td>measured, measured, measured</td><td>header / PRO / JPEG noise</td><td>merge into <code>--md-ref-color-coral-46</code></td><td></td><td>One coral used for headers, confirm, and PRO; extra hexes are measurement noise.</td><td></td></tr><tr><td><code>--md-ref-color-coral-20</code> (<code>#9f5749</code>) <code>--md-ref-color-coral-10</code> (<code>#9e4a3f</code>)</td><td>measured, measured</td><td>HUD icon fill vs wordmark mascot</td><td>keep distinct</td><td></td><td>Circular HUD buttons are dustier; mascot cap is a deeper brick.</td><td></td></tr><tr><td><code>--md-ref-color-yellow-70</code> (<code>#f1ca4b</code>) <code>--md-ref-color-yellow-68</code> (<code>#f0c954</code>)</td><td>measured, measured</td><td>selected tab fill</td><td>merge into <code>--md-ref-color-yellow-70</code></td><td></td><td>Single mustard tab; two samples from anti-alias.</td><td></td></tr><tr><td><code>--md-ref-color-green-60</code> (<code>#5fb377</code>) <code>--md-ref-color-green-40</code> (<code>#53a068</code>)</td><td>measured, measured</td><td>Duel banner greens</td><td>keep distinct</td><td></td><td>Checkerboard banner mixes a light fill and a darker field.</td><td></td></tr><tr><td><code>--md-ref-size-radius-12</code> <code>--md-ref-size-radius-16</code> <code>--md-ref-size-radius-20</code> <code>--md-ref-size-space-12</code> <code>--md-ref-size-space-16</code> <code>--md-ref-size-space-20</code> <code>--md-ref-size-type-12</code> <code>--md-ref-size-type-14</code> <code>--md-ref-size-type-16</code> <code>--md-ref-size-type-18</code></td><td>measured, measured, measured, measured, measured, measured, measured, measured, measured, measured</td><td>shared 12–20px cluster across radius, space, and type</td><td>keep distinct</td><td></td><td>Same numeric steps, different roles: corner vs gap vs type size.</td><td></td></tr><tr><td><code>--md-ref-size-space-24</code> <code>--md-ref-size-type-24</code></td><td>measured, measured</td><td>24px space vs 24px type</td><td>keep distinct</td><td></td><td>Article title size is not the same token as section gap.</td><td></td></tr><tr><td><code>--md-ref-size-space-4</code> <code>--md-ref-size-stroke-2</code> <code>--md-ref-size-stroke-4</code></td><td>measured, measured, measured</td><td>2–4px hairlines vs 4px space</td><td>keep distinct</td><td></td><td>Stroke width is not spacing.</td><td></td></tr><tr><td><code>--md-ref-size-radius-8</code> <code>--md-ref-size-space-8</code></td><td>measured, measured</td><td>8px radius vs 8px space</td><td>keep distinct</td><td></td><td>Chip radius vs chip gap.</td><td></td></tr><tr><td><code>--md-ref-size-control-40</code> <code>--md-ref-size-space-32</code></td><td>measured, measured</td><td>control height vs section space</td><td>keep distinct</td><td></td><td>Different roles: tap target vs layout gap.</td><td></td></tr></tbody></table></div>
+<h2 id="doc-token-architecture-md-accessibility-remap-decisions">Accessibility Remap Decisions</h2>
+<div class="table-wrap"><table><thead><tr><th>Decision ID</th><th>Authored value (ref token)</th><th>Authored contrast</th><th>Accessible value (ref token)</th><th>Accessible contrast</th><th>Affected sys/comp tokens</th><th>Rationale</th><th>Confirmed by</th></tr></thead><tbody></tbody></table></div>
+<p>No authored Figma values were available. Helper captions on cream (<code>--md-ref-color-neutral-25</code> on <code>--md-ref-color-neutral-98</code>) look secondary in screenshots; do not remap until a designer confirms a contrast requirement.</p>
+<h2 id="doc-token-architecture-md-token-recalibration">Token Recalibration</h2>
+<div class="table-wrap"><table><thead><tr><th>Token</th><th>Current value (provenance)</th><th>Authoritative value (source)</th><th>Delta</th><th>Recommendation</th><th>Developer decision</th><th>Follow-up</th></tr></thead><tbody></tbody></table></div>
+<h2 id="doc-token-architecture-md-native-unit-and-source-mapping">Native Unit And Source Mapping</h2>
+<div class="table-wrap"><table><thead><tr><th>Canonical token</th><th>Native source token/resource</th><th>Platform/unit</th><th>Source file</th><th>Evidence screen/capture</th><th>Mapping or conversion note</th></tr></thead><tbody></tbody></table></div>
+<p>Not applicable. Sources are web screenshots plus a web prototype.</p>
+<h2 id="doc-token-architecture-md-required-audit">Required Audit</h2>
+<ul><li>No component token references a reference token directly.</li><li>No system token name includes component anatomy.</li><li>No reference token name includes semantic roles.</li><li>Reference color steps follow <code>100</code> lightest to <code>0</code> darkest.</li><li>Near reference colors and numbers have a designer-confirmed merge or keep-distinct decision (<code>Decision</code> and <code>Confirmed by</code> filled) that records the provenances; a suggested action alone does not pass, and pairs involving an <code>authored</code> value default to keep distinct.</li><li>Accessibility remaps keep the authored value as a <code>ref</code> token and carry an <code>a11y-remap</code> record; the shipped <code>sys</code> mapping points at the accessible value.</li><li>Every background-like system color has a matching foreground pair.</li><li>When <code>## Naming Order</code> records an order, every token name follows it (<code>audit_tokens.mjs</code> reports out-of-order names as issues).</li><li>Under an order that puts <code>state</code> last, a token with state variants names its default state explicitly (<code>…-default</code>), so no name is both a token and a group once exported as Figma Variables or DTCG paths.</li><li>For vibe-coded projects, values found only in unused CSS, demo-only components, dead code, or blocked captures are not promoted to tokens unless a keep decision is recorded in <code>DESIGN_EVIDENCE_MAP.md</code>.</li><li>For native app projects, values found only in source-only views, unused previews, blocked captures, or unverified resources are not promoted to tokens unless a keep decision is recorded in <code>DESIGN_EVIDENCE_MAP.md</code>.</li></ul>
+    </section>
+<section class="panel" id="doc-component-inventory-md">
+      <span class="source">COMPONENT_INVENTORY.md</span>
+      <h1 id="doc-component-inventory-md-component-inventory">Component Inventory</h1>
+<p>Inventory repeated components and UI, graphic, layout, and typographic patterns from the references.</p>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Seen in</th><th>Status</th><th>Priority</th><th>Fingerprint summary</th><th>Required tokens</th><th>Missing states / modes</th><th>Notes</th></tr></thead><tbody><tr><td>primary-button</td><td>SRC-GCG-01 確定; SRC-GCG-03 立即加入</td><td>extracted</td><td>P0</td><td>Filled coral, white label, 12px corners, brown outline, ~40px height</td><td>color, size, stroke</td><td>hover/pressed inferred; loading not shown</td><td>Core action</td></tr><tr><td>secondary-button</td><td>SRC-GCG-01 取消</td><td>planned</td><td>P0</td><td>White fill, brown label and outline, paired with primary</td><td>color, size</td><td>hover not shown</td><td>Footer pair</td></tr><tr><td>dialog</td><td>SRC-GCG-01, SRC-GCG-02</td><td>extracted</td><td>P0</td><td>Coral header + cream body + 4px brown outline + shadow</td><td>color, size, shadow</td><td>focus trap not shown</td><td>In-game overlay</td></tr><tr><td>tabs</td><td>SRC-GCG-01 列表/紀錄/編輯/其他</td><td>planned</td><td>P1</td><td>Attached under header; selected mustard</td><td>color</td><td>overflow / scroll</td><td>Not floating chips</td></tr><tr><td>list-row</td><td>SRC-GCG-01 omikuji rows</td><td>planned</td><td>P1</td><td>Dot + label + count; hover wash</td><td>color</td><td>selected vs hover</td><td>Flat, not card</td></tr><tr><td>icon-button</td><td>SRC-GCG-01 HUD circles, close</td><td>planned</td><td>P1</td><td>Circular peach/coral controls</td><td>color, radius-full</td><td>disabled</td><td>Close is inverse on primary</td></tr><tr><td>chip</td><td>SRC-GCG-03 filters</td><td>planned</td><td>P2</td><td>Pill on cream; selected filled</td><td>color</td><td>hover</td><td>Distinct from tabs</td></tr><tr><td>badge</td><td>SRC-GCG-01 PRO; SRC-GCG-03 NEW</td><td>planned</td><td>P2</td><td>Small coral/red pill</td><td>color</td><td>—</td><td>Display-only</td></tr><tr><td>product-card</td><td>SRC-GCG-03 catalog rows</td><td>planned</td><td>P2</td><td>Outlined white row + illustration</td><td>color, radius</td><td>hover</td><td>Two-column grid</td></tr><tr><td>promo-banner</td><td>SRC-GCG-03 Dungeon / Duel</td><td>planned</td><td>P2</td><td>Illustrated campaign tiles</td><td>color</td><td>—</td><td>Graphic</td></tr><tr><td>brand-wordmark</td><td>SRC-GCG-03</td><td>planned</td><td>P2</td><td>Mascot + GACHAGO!</td><td>font, color</td><td>—</td><td>Typographic lockup</td></tr><tr><td>help-article</td><td>SRC-GCG-02</td><td>planned</td><td>P1</td><td>Title / body / coral H2 / bullets</td><td>type, color</td><td>—</td><td>Typographic lockup</td></tr><tr><td>text-field</td><td>SRC-FG-03</td><td>out-of-scope</td><td>—</td><td>Family game only</td><td>—</td><td>—</td><td>Not in GACHAGO shots</td></tr><tr><td>family-game-panel</td><td>SRC-FG-01</td><td>out-of-scope</td><td>—</td><td>Ticket shadow serif panel</td><td>—</td><td>—</td><td>Contradictory prototype</td></tr></tbody></table></div>
+<p>Status values: <code>extracted</code>, <code>planned</code>, <code>blocked</code>, <code>out-of-scope</code>.</p>
+<h2 id="doc-component-inventory-md-component-similarity-review">Component Similarity Review</h2>
+<p>Use this table when a newly observed component is visually, structurally, behaviorally, or compositionally close to an existing component. Write the suggested action during extraction and leave <code>Developer decision</code> empty: it is filled only after a designer confirms, on the review page (<code>docs/design-system/review.html</code>) or in the conversation. Do not create another component spec for a row that is still waiting.</p>
+<div class="table-wrap"><table><thead><tr><th>New candidate</th><th>Similar existing component</th><th>Visual reference</th><th>Similarity reason</th><th>Suggested action</th><th>Developer decision (<code>merge</code> / <code>make variant</code> / <code>keep distinct</code> / <code>blocked</code>)</th><th>Rationale / owner</th></tr></thead><tbody><tr><td>Family game primary button (儲存題目 / 開始)</td><td>GACHAGO primary-button (確定)</td><td><img class="doc-image" src="assets/component-review/family-game-home-default-390x844.png#xywh=percent:8,78,70,8" alt="Candidate" loading="lazy"> <img class="doc-image" src="assets/component-review/gachago-kuji-list-modal.png#xywh=percent:52,78,14,8" alt="Existing" loading="lazy"></td><td>Both are filled red action buttons with light labels</td><td>keep distinct</td><td></td><td>Family game is taller (68px), cinnabar <code>#c4452d</code>, no brown outline; GACHAGO is compact coral with outline. Different products.</td></tr><tr><td>GACHAGO filter chip (全部 / 立即加入)</td><td>GACHAGO tabs (列表)</td><td><img class="doc-image" src="assets/component-review/gachago-marketing-home.jpg#xywh=percent:8,18,55,4" alt="Candidate" loading="lazy"> <img class="doc-image" src="assets/component-review/gachago-kuji-list-modal.png#xywh=percent:34,15,32,6" alt="Existing" loading="lazy"></td><td>Both are mutually exclusive text selectors</td><td>keep distinct</td><td></td><td>Tabs are attached under a coral header; chips float on the marketing canvas and include filled CTA pills.</td></tr><tr><td>GACHAGO product-card row</td><td>GACHAGO list-row</td><td><img class="doc-image" src="assets/component-review/gachago-marketing-home.jpg#xywh=percent:8,24,84,6" alt="Candidate" loading="lazy"> <img class="doc-image" src="assets/component-review/gachago-kuji-list-modal.png#xywh=percent:36,38,30,8" alt="Existing" loading="lazy"></td><td>Both are horizontal item rows with a leading mark</td><td>keep distinct</td><td></td><td>Catalog rows are outlined cards with illustration; omikuji rows are flush list lines with dots.</td></tr></tbody></table></div>
+    </section>
+<section class="panel" id="doc-component-spec-template-md">
+      <span class="source">COMPONENT_SPEC_TEMPLATE.md</span>
+      <h1 id="doc-component-spec-template-md-component-spec-template">Component Spec Template</h1>
+<p>Copy this template to <code>design-system/components/&lt;component-name&gt;.md</code> for each extracted component.</p>
+<h2 id="doc-component-spec-template-md-purpose">Purpose</h2>
+<h2 id="doc-component-spec-template-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+<h2 id="doc-component-spec-template-md-component-fingerprint">Component Fingerprint</h2>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Description</th></tr></thead><tbody><tr><td>Purpose / behavior / composition role</td><td></td></tr><tr><td>Anatomy</td><td></td></tr><tr><td>Variants / states / modes</td><td></td></tr><tr><td>Token contract summary</td><td></td></tr><tr><td>Layout / density</td><td></td></tr><tr><td>Visual reference</td><td></td></tr><tr><td>Native platform mapping</td><td></td></tr><tr><td>Similar components reviewed</td><td></td></tr></tbody></table></div>
+<h2 id="doc-component-spec-template-md-anatomy">Anatomy</h2>
+<h2 id="doc-component-spec-template-md-variants">Variants</h2>
+<h2 id="doc-component-spec-template-md-states">States</h2>
+<p>Default, hover, pressed, focus-visible, disabled, selected/active, loading, error as applicable. For display-only, graphic, or typographic components, mark interactive states as <code>not applicable</code> and document observed modes such as scale, emphasis, alignment, theme, responsive wrapping, or language/script behavior.</p>
+<h2 id="doc-component-spec-template-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State / mode</th></tr></thead><tbody></tbody></table></div>
+<h2 id="doc-component-spec-template-md-layout-rules">Layout Rules</h2>
+<p>Include slot order, hierarchy ratio, alignment, line count, max line length, line-break behavior, gap, padding, and responsive behavior when this is a typographic component or text lockup.</p>
+<h2 id="doc-component-spec-template-md-content-rules">Content Rules</h2>
+<h2 id="doc-component-spec-template-md-accessibility-rules">Accessibility Rules</h2>
+<h2 id="doc-component-spec-template-md-do-don-t">Do / Don't</h2>
+<h2 id="doc-component-spec-template-md-implementation-notes">Implementation Notes</h2>
+<p>For native iOS/Android sources, include SwiftUI/UIKit/Compose/Android View/XML names, resource files, preview/screenshot-test/capture evidence, and platform accessibility or dynamic type/font-scale notes when applicable.</p>
+    </section>
+<section class="panel" id="doc-interaction-states-md">
+      <span class="source">INTERACTION_STATES.md</span>
+      <h1 id="doc-interaction-states-md-interaction-states">Interaction States</h1>
+<p>Document global state behavior and token usage.</p>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Visual behavior</th><th>Required tokens</th><th>Accessibility notes</th></tr></thead><tbody><tr><td>Default</td><td>Cream surfaces, coral primary, brown outline</td><td><code>--md-sys-color-surface</code>, <code>--md-sys-color-primary</code></td><td>Header title names the dialog</td></tr><tr><td>Hover</td><td>Full list row wash <code>#eae7e0</code>; cursor is a large outlined pointer in-game</td><td><code>--md-sys-color-surface-container-high</code></td><td>Hover is not the only selected indicator</td></tr><tr><td>Pressed</td><td>Not photographed</td><td>Keep fill; do not add scale bounce unless evidenced</td><td>—</td></tr><tr><td>Focus-visible</td><td>Not photographed in GACHAGO</td><td>Do not copy Family game double ring</td><td>Must still be implemented for keyboard; mark Low until designed</td></tr><tr><td>Disabled</td><td>Not photographed in GACHAGO</td><td><code>--md-sys-opacity-disabled</code> inferred only</td><td>Family game uses opacity 0.45; treat as Low</td></tr><tr><td>Selected / active</td><td>Mustard tab; filled filter chip</td><td><code>--md-sys-color-secondary</code></td><td>Selected tab also changes fill, not just weight</td></tr><tr><td>Loading</td><td>Not shown</td><td>not applicable</td><td>—</td></tr><tr><td>Error</td><td>Not shown</td><td>not applicable</td><td>—</td></tr></tbody></table></div>
+<h2 id="doc-interaction-states-md-motion">Motion</h2>
+<p>No scripted motion is visible in the stills besides the oversized game cursor. Default duration is <code>--md-sys-motion-instant</code>. Do not add modal spring, tab slide, or gradient shimmer. Honor <code>prefers-reduced-motion</code> by skipping any later animation.</p>
+    </section>
+<section class="panel" id="doc-page-composition-rules-md">
+      <span class="source">PAGE_COMPOSITION_RULES.md</span>
+      <h1 id="doc-page-composition-rules-md-page-composition-rules">Page Composition Rules</h1>
+<p>Document how pages should be assembled from foundations and components.</p>
+<h2 id="doc-page-composition-rules-md-viewport-and-app-shell">Viewport And App Shell</h2>
+<p>GACHAGO in-game UI is a full-bleed playfield (striped table, round HUD at edges, PRO at top-right). Dialogs center on that field. Marketing is a single cream column with a centered catalog, not an app chrome.</p>
+<p>Family game uses a max-width host column with a brand topbar. That shell is out of scope for this package.</p>
+<h2 id="doc-page-composition-rules-md-layout-rhythm">Layout Rhythm</h2>
+<ul><li>In-game: playfield → centered dialog → header / optional tabs / body / optional footer.</li><li>Marketing: wordmark → filter chips → stacked product rows → promo pair → utility footer.</li></ul>
+<p>Vertical rhythm is tight (12–16px) in dialogs and slightly looser (24–32px) on the catalog.</p>
+<h2 id="doc-page-composition-rules-md-section-rules">Section Rules</h2>
+<p>Do not wrap every section in a card. A dialog is already one surface. Catalog items are individual outlined rows, not nested cards.</p>
+<h2 id="doc-page-composition-rules-md-typographic-composition-rules">Typographic Composition Rules</h2>
+<p>Document how recurring text lockups are placed within pages, graphics, cards, editorial surfaces, or marketing compositions. Include alignment, width, rhythm, relationship to media, and responsive wrapping.</p>
+<ul><li>Help article: start-aligned, full dialog width, title then body then coral section heading then bullets.</li><li>Brand lockup: centered above the catalog.</li><li>Product row: illustration start, text stack middle, optional NEW badge end.</li></ul>
+<h2 id="doc-page-composition-rules-md-lists-and-rows">Lists And Rows</h2>
+<p>Operational lists stay flat with dotted dividers. Hover tints the whole row. Do not insert chevrons unless a later source shows them.</p>
+<h2 id="doc-page-composition-rules-md-cards-and-surfaces">Cards And Surfaces</h2>
+<p>Outlined white rows appear on the marketing catalog only. In-game lists are not cards. Promo banners are illustrated tiles, not text cards.</p>
+<h2 id="doc-page-composition-rules-md-navigation-regions">Navigation Regions</h2>
+<ul><li>In-game: round HUD buttons around the table; dialog tabs for inner navigation.</li><li>Marketing: text chips for category; no persistent side nav.</li><li>No bottom tab bar in the supplied shots.</li></ul>
+<h2 id="doc-page-composition-rules-md-responsive-behavior">Responsive Behavior</h2>
+<p>Marketing screenshot is a tall desktop crop (~373px wide capture of a page). Do not invent a mobile nav. Family game stacking is not a GACHAGO breakpoint spec.</p>
+<h2 id="doc-page-composition-rules-md-composition-patterns">Composition Patterns</h2>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Evidence</th><th>Layout rule</th><th>Components</th><th>Tokens</th></tr></thead><tbody><tr><td>In-game settings overlay</td><td>SRC-GCG-01</td><td>Center dialog; keep HUD visible</td><td>dialog, tabs, list-row, primary-button, secondary-button</td><td>surface, primary, outline</td></tr><tr><td>In-game help overlay</td><td>SRC-GCG-02</td><td>Same dialog; body becomes article</td><td>dialog, help-article</td><td>surface, on-surface</td></tr><tr><td>Marketing catalog</td><td>SRC-GCG-03</td><td>Centered column, chip row, stacked product rows, banner pair</td><td>brand-wordmark, chip, product-card, promo-banner</td><td>surface-variant, outline</td></tr><tr><td>Family game host home</td><td>SRC-FG-01</td><td>Ignore for GACHAGO composition</td><td>out-of-scope</td><td>—</td></tr></tbody></table></div>
+    </section>
+<section class="panel" id="doc-anti-ai-style-rules-md">
+      <span class="source">ANTI_AI_STYLE_RULES.md</span>
+      <h1 id="doc-anti-ai-style-rules-md-anti-ai-style-rules">Anti-AI Style Rules</h1>
+<p>Use these project-specific constraints before recommending or implementing UI.</p>
+<h2 id="doc-anti-ai-style-rules-md-do-not-add-unless-evidenced">Do Not Add Unless Evidenced</h2>
+<ul><li>Background gradients</li><li>Glow blobs, bokeh orbs, abstract waves</li><li>Glassmorphism</li><li>Generic SaaS hero sections</li><li>Decorative illustration panels (except the existing mascot / toy drawings)</li><li>Outlined card stacks</li><li>Row-as-card treatment inside in-game dialogs</li><li>Extra whitespace beyond observed density</li><li>Extra radius, shadow, blur, or saturation</li><li>Generic heading/subheading stacks replacing evidenced typographic lockups</li></ul>
+<h2 id="doc-anti-ai-style-rules-md-project-specific-constraints">Project-Specific Constraints</h2>
+<ul><li>Keep warm paper (<code>#f6f3ec</code> / <code>#f5f1e8</code>) and brown ink. No cool zinc palettes.</li><li>One coral only. Do not introduce a second red for hover.</li><li>Dialogs sit on the striped playfield with a chunky brown outline. No 40% black scrim, no blur.</li><li>Tabs attach under the coral header. Do not restyle them as iOS segmented controls or Material chips.</li><li>Lists are dotted-divider rows. Do not wrap each omikuji rank in a card.</li><li>Buttons are compact (~40px) with visible outline. Do not use Family game 68px ticket buttons or serif labels.</li><li>Round HUD and status dots stay circular stickers, not line-icon toolbars.</li><li>Marketing illustrations stay chunky, naive, and outlined. Do not replace them with 3D clay, isometric cities, or stock photography.</li><li>Wordmark is GACHAGO! with the round mascot. Do not set it in Inter / geometric Latin logotypes.</li><li>Do not bilingual-swap Traditional Chinese UI into English placeholders.</li><li>Do not merge Family game cinnabar, Songti display type, or ticket shadows into this package.</li></ul>
+    </section>
+<section class="panel" id="doc-components-dialog-md">
+      <span class="source">components/dialog.md</span>
+      <h1 id="doc-components-dialog-md-dialog">Dialog</h1>
+<h2 id="doc-components-dialog-md-purpose">Purpose</h2>
+<p>Centered in-game overlay for settings and help. Coral header, cream body, chunky brown outline, shadow over the striped table.</p>
+<h2 id="doc-components-dialog-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>EV-01</td><td>SRC-GCG-01</td><td>Header</td><td>Coral slab, white title, white close</td></tr><tr><td>EV-03</td><td>SRC-GCG-01, SRC-GCG-02</td><td>Frame</td><td>Cream body, ~20px corners, ~4px outline, shadow</td></tr><tr><td>EV-02</td><td>SRC-GCG-01</td><td>Tabs</td><td>Optional attached tab strip under header</td></tr><tr><td>EV-07</td><td>SRC-GCG-02</td><td>Body</td><td>Scrollable article</td></tr></tbody></table></div>
+<h2 id="doc-components-dialog-md-component-fingerprint">Component Fingerprint</h2>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Description</th></tr></thead><tbody><tr><td>Purpose / behavior / composition role</td><td>Modal overlay for configuration and reading</td></tr><tr><td>Anatomy</td><td>Header (title + close), optional tabs, body, optional footer actions</td></tr><tr><td>Variants / states / modes</td><td>List settings; help article; other tabs not captured</td></tr><tr><td>Token contract summary</td><td>Header uses primary; body uses surface; outline and raised shadow</td></tr><tr><td>Layout / density</td><td>Narrow centered column (~360–400px) on desktop game view</td></tr><tr><td>Visual reference</td><td><code>assets/component-review/gachago-kuji-list-modal.png</code></td></tr><tr><td>Native platform mapping</td><td>n/a</td></tr><tr><td>Similar components reviewed</td><td>Family game panel — out-of-scope, not listed as a merge candidate in inventory status</td></tr></tbody></table></div>
+<h2 id="doc-components-dialog-md-anatomy">Anatomy</h2>
+<ol><li>Header bar (primary fill, title, close icon-button)</li><li>Optional tabs (flush to header)</li><li>Body surface (cream, padded)</li><li>Optional footer (secondary + primary)</li><li>Outline + shadow + optional floor reflection</li></ol>
+<h2 id="doc-components-dialog-md-variants">Variants</h2>
+<ul><li>Settings (tabs + list + footer)</li><li>Help (title + article, no footer buttons in the shot)</li></ul>
+<h2 id="doc-components-dialog-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Observation</th></tr></thead><tbody><tr><td>Default</td><td>Open overlay</td></tr><tr><td>Hover</td><td>Applies to inner rows, not the frame</td></tr><tr><td>Pressed</td><td>not applicable</td></tr><tr><td>Focus-visible</td><td>not applicable</td></tr><tr><td>Disabled</td><td>not applicable</td></tr><tr><td>Selected / active</td><td>Tab selection inside</td></tr><tr><td>Loading</td><td>not applicable</td></tr><tr><td>Error</td><td>not applicable</td></tr></tbody></table></div>
+<h2 id="doc-components-dialog-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State / mode</th></tr></thead><tbody><tr><td><code>--md-comp-dialog-color-header-container-default</code></td><td><code>--md-sys-color-primary</code></td><td>Header fill</td><td>default</td></tr><tr><td><code>--md-comp-dialog-color-header-label-default</code></td><td><code>--md-sys-color-on-primary</code></td><td>Header title</td><td>default</td></tr><tr><td><code>--md-comp-dialog-color-body-container-default</code></td><td><code>--md-sys-color-surface</code></td><td>Body fill</td><td>default</td></tr><tr><td><code>--md-comp-dialog-color-body-label-default</code></td><td><code>--md-sys-color-on-surface</code></td><td>Body text</td><td>default</td></tr><tr><td><code>--md-comp-dialog-color-scrim-container-default</code></td><td><code>--md-sys-color-background</code></td><td>Playfield remains visible</td><td>default</td></tr><tr><td><code>--md-comp-dialog-color-border-default</code></td><td><code>--md-sys-color-outline</code></td><td>Frame stroke</td><td>default</td></tr><tr><td><code>--md-comp-dialog-size-corner-default</code></td><td><code>--md-sys-size-radius-lg</code></td><td>Corner</td><td>default</td></tr><tr><td><code>--md-comp-dialog-size-stroke-default</code></td><td><code>--md-sys-size-stroke-lg</code></td><td>Outline width</td><td>default</td></tr><tr><td><code>--md-comp-dialog-size-padding-default</code></td><td><code>--md-sys-size-space-xl</code></td><td>Body padding</td><td>default</td></tr><tr><td><code>--md-comp-dialog-shadow-container-default</code></td><td><code>--md-sys-shadow-raised</code></td><td>Elevation</td><td>default</td></tr><tr><td><code>--md-comp-dialog-size-title-default</code></td><td><code>--md-sys-size-type-headline</code></td><td>Header type</td><td>default</td></tr></tbody></table></div>
+<h2 id="doc-components-dialog-md-layout-rules">Layout Rules</h2>
+<p>Center on the playfield. Header is full width of the dialog. Tabs share the header width. Footer actions sit in a two-column pair with a gap of <code>--md-sys-size-space-md</code>. Do not add a dark 40% black scrim unless a later source shows it — the game table stays visible and only slightly contrasted.</p>
+<h2 id="doc-components-dialog-md-content-rules">Content Rules</h2>
+<p>Header titles are short (設定, 說明). Body may scroll; faded last line in SRC-GCG-02 is overflow, not a footer gradient component.</p>
+<h2 id="doc-components-dialog-md-accessibility-rules">Accessibility Rules</h2>
+<p>Close must be a named button (關閉). Title in the header is the accessible name of the dialog. Keep white-on-coral contrast for the header.</p>
+<h2 id="doc-components-dialog-md-do-don-t">Do / Don't</h2>
+<ul><li>Do keep the coral header as a full-width slab.</li><li>Do keep the playfield visible behind the outline.</li><li>Don't use Family game ticket-shadow panels as the dialog.</li><li>Don't add blur, gradients, or a top drag handle.</li></ul>
+<h2 id="doc-components-dialog-md-implementation-notes">Implementation Notes</h2>
+<p>Family game has no equivalent modal; its <code>.panel</code> is an in-page card. Do not reuse those styles.</p>
+    </section>
+<section class="panel" id="doc-components-primary-button-md">
+      <span class="source">components/primary-button.md</span>
+      <h1 id="doc-components-primary-button-md-primary-button">Primary Button</h1>
+<h2 id="doc-components-primary-button-md-purpose">Purpose</h2>
+<p>Commit the current overlay task. In GACHAGO this is 確定, 立即加入, and other high-emphasis CTAs.</p>
+<h2 id="doc-components-primary-button-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>EV-05</td><td>SRC-GCG-01</td><td>Dialog footer, 確定</td><td>Filled coral, white label, brown outline, paired with 取消</td></tr><tr><td>EV-01</td><td>SRC-GCG-01</td><td>Header uses the same coral</td><td>Primary is a product-wide fill, not button-only</td></tr><tr><td>EV-08</td><td>SRC-GCG-03</td><td>立即加入 chip</td><td>Marketing CTA uses a filled colorful pill; treat as related, not this spec, until similarity is confirmed</td></tr></tbody></table></div>
+<h2 id="doc-components-primary-button-md-component-fingerprint">Component Fingerprint</h2>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Description</th></tr></thead><tbody><tr><td>Purpose / behavior / composition role</td><td>Primary commit control in dialogs and forms</td></tr><tr><td>Anatomy</td><td>Label only (no leading icon in the kuji footer)</td></tr><tr><td>Variants / states / modes</td><td>Default; hover/pressed not photographed; disabled not shown in GACHAGO</td></tr><tr><td>Token contract summary</td><td>Container, label, border, corner, height map to sys primary / on-primary / outline</td></tr><tr><td>Layout / density</td><td>~40px tall, 16px horizontal padding, 12px radius, equal width with secondary in a footer pair</td></tr><tr><td>Visual reference</td><td><code>assets/component-review/gachago-kuji-list-modal.png</code> footer</td></tr><tr><td>Native platform mapping</td><td>n/a</td></tr><tr><td>Similar components reviewed</td><td>Family game primary button — suggested keep distinct</td></tr></tbody></table></div>
+<h2 id="doc-components-primary-button-md-anatomy">Anatomy</h2>
+<ol><li>Container (filled rounded rectangle)</li><li>Label (centered, bold CJK)</li><li>Optional outline (brown, 2px)</li></ol>
+<h2 id="doc-components-primary-button-md-variants">Variants</h2>
+<ul><li>Default filled primary (extracted)</li><li>Marketing pill CTA (planned, do not merge until review)</li></ul>
+<h2 id="doc-components-primary-button-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Observation</th></tr></thead><tbody><tr><td>Default</td><td>Coral fill, white label</td></tr><tr><td>Hover</td><td>not applicable in screenshot; do not invent a glow</td></tr><tr><td>Pressed</td><td>not applicable</td></tr><tr><td>Focus-visible</td><td>not applicable; Family game ring is out-of-scope</td></tr><tr><td>Disabled</td><td>not applicable in GACHAGO shots</td></tr><tr><td>Selected / active</td><td>not applicable</td></tr><tr><td>Loading</td><td>not applicable</td></tr><tr><td>Error</td><td>not applicable</td></tr></tbody></table></div>
+<h2 id="doc-components-primary-button-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State / mode</th></tr></thead><tbody><tr><td><code>--md-comp-button-color-primary-container-default</code></td><td><code>--md-sys-color-primary</code></td><td>Fill</td><td>default</td></tr><tr><td><code>--md-comp-button-color-primary-container-hovered</code></td><td><code>--md-sys-color-primary</code></td><td>Fill</td><td>hovered (unobserved; same as default)</td></tr><tr><td><code>--md-comp-button-color-primary-container-pressed</code></td><td><code>--md-sys-color-primary</code></td><td>Fill</td><td>pressed (unobserved)</td></tr><tr><td><code>--md-comp-button-color-primary-container-disabled</code></td><td><code>--md-sys-color-outline-variant</code></td><td>Fill</td><td>disabled (inferred)</td></tr><tr><td><code>--md-comp-button-color-primary-label-default</code></td><td><code>--md-sys-color-on-primary</code></td><td>Label</td><td>default</td></tr><tr><td><code>--md-comp-button-color-primary-label-disabled</code></td><td><code>--md-sys-color-on-surface</code></td><td>Label</td><td>disabled</td></tr><tr><td><code>--md-comp-button-color-primary-border-default</code></td><td><code>--md-sys-color-outline</code></td><td>Outline</td><td>default</td></tr><tr><td><code>--md-comp-button-size-primary-corner-default</code></td><td><code>--md-sys-size-radius-md</code></td><td>Radius</td><td>default</td></tr><tr><td><code>--md-comp-button-size-primary-padding-default</code></td><td><code>--md-sys-size-space-lg</code></td><td>Inline padding</td><td>default</td></tr><tr><td><code>--md-comp-button-size-primary-height-default</code></td><td><code>--md-sys-size-control</code></td><td>Min height</td><td>default</td></tr><tr><td><code>--md-comp-button-size-primary-label-default</code></td><td><code>--md-sys-size-type-title</code></td><td>Type size</td><td>default</td></tr><tr><td><code>--md-comp-button-size-primary-stroke-default</code></td><td><code>--md-sys-size-stroke-sm</code></td><td>Outline width</td><td>default</td></tr></tbody></table></div>
+<h2 id="doc-components-primary-button-md-layout-rules">Layout Rules</h2>
+<p>Place as the trailing control in a two-button footer. Buttons share width. Do not stretch a lonely primary to full dialog width unless a future source shows it (marketing 立即加入 is a chip, not this footer).</p>
+<h2 id="doc-components-primary-button-md-content-rules">Content Rules</h2>
+<p>Short CJK verbs: 確定, 儲存, 加入. One line. No emoji. No trailing ellipsis.</p>
+<h2 id="doc-components-primary-button-md-accessibility-rules">Accessibility Rules</h2>
+<p>White on coral is the observed pair. Provide an accessible name matching the visible label. Do not rely on color alone when the pair sits next to 取消 — the fill vs outline already differs by structure.</p>
+<h2 id="doc-components-primary-button-md-do-don-t">Do / Don't</h2>
+<ul><li>Do keep the brown outline so the button matches dialog chrome.</li><li>Do keep compact height (~40px).</li><li>Don't use Family game 68px cinnabar ticket buttons.</li><li>Don't add drop shadows or gradients on the button face.</li></ul>
+<h2 id="doc-components-primary-button-md-implementation-notes">Implementation Notes</h2>
+<p>Prototype Family game <code>.btn.primary</code> is contradictory (<code>#c4452d</code>, 4.25rem height). Ignore it when implementing GACHAGO-facing UI.</p>
+    </section>
+    </main>
+  </div>
+  <script>
+(() => {
+  const STORAGE_KEY = "design-system-docs-lang";
+  const DEFAULT_LOCALE = "en";
+  const copy = {"zh-Hant":{"htmlLang":"zh-Hant","pageTitle":"設計系統文件","brand":"設計系統","subtitle":"自動產生文件","langSelectorLabel":"語言","navOverview":"總覽","navTokens":"Tokens","navReviewQueue":"審查佇列","navMissingDocuments":"缺少文件","heroTitle":"設計系統文件","heroLead":"此靜態參考文件由 <code>design-system/</code> Markdown 與 <code>tokens/</code> CSS 自訂屬性自動產生。","pillGenerated":"產生時間","pillDocuments":"份文件","pillTokens":"個 tokens","summaryAriaLabel":"文件摘要","statDocuments":"設計系統文件","statTokens":"Token 總數","statTokenRef":"Reference tokens","statTokenSys":"System tokens","statTokenComp":"Component tokens","statMissing":"缺少預期文件","tokenRef":"Reference Tokens","tokenSys":"System Tokens","tokenComp":"Component Tokens","tokenColumnName":"Token","tokenColumnValue":"值","tokenColumnResolved":"解析值","noTokensFound":"找不到 tokens。","missingDocumentsTitle":"缺少文件","missingDocumentsLead":"此套件中找不到以下預期的設計系統文件。","componentPrefix":"元件：","docKickstart":"Kickstart","docSessionState":"Session 狀態","docIntegrationReview":"整併審查","docEvidenceMap":"設計證據對照","docDesignPrinciples":"設計原則","docDesignElements":"設計元素","docTokenArchitecture":"Token 架構","docComponentInventory":"元件盤點","docComponentSpecTemplate":"元件規格範本","docInteractionStates":"互動狀態","docPageComposition":"頁面組成","docAntiAiStyleRules":"Anti-AI 風格規則"},"en":{"htmlLang":"en","pageTitle":"Design System Documentation","brand":"Design System","subtitle":"Generated documentation","langSelectorLabel":"Language","navOverview":"Overview","navTokens":"Tokens","navReviewQueue":"Review Queue","navMissingDocuments":"Missing Documents","heroTitle":"Design System Documentation","heroLead":"This static reference was generated from <code>design-system/</code> Markdown files and <code>tokens/</code> CSS custom properties.","pillGenerated":"Generated","pillDocuments":"documents","pillTokens":"tokens","summaryAriaLabel":"Documentation summary","statDocuments":"Design-system documents","statTokens":"Total tokens","statTokenRef":"Reference tokens","statTokenSys":"System tokens","statTokenComp":"Component tokens","statMissing":"Missing expected docs","tokenRef":"Reference Tokens","tokenSys":"System Tokens","tokenComp":"Component Tokens","tokenColumnName":"Token","tokenColumnValue":"Value","tokenColumnResolved":"Resolved","noTokensFound":"No tokens found.","missingDocumentsTitle":"Missing Documents","missingDocumentsLead":"These expected design-system documents were not found in this package.","componentPrefix":"Component: ","docKickstart":"Kickstart","docSessionState":"Session State","docIntegrationReview":"Integration Review","docEvidenceMap":"Evidence Map","docDesignPrinciples":"Design Principles","docDesignElements":"Design Elements","docTokenArchitecture":"Token Architecture","docComponentInventory":"Component Inventory","docComponentSpecTemplate":"Component Spec Template","docInteractionStates":"Interaction States","docPageComposition":"Page Composition","docAntiAiStyleRules":"Anti-AI Style Rules"},"ja":{"htmlLang":"ja","pageTitle":"デザインシステムドキュメント","brand":"Design System","subtitle":"自動生成ドキュメント","langSelectorLabel":"言語","navOverview":"概要","navTokens":"Tokens","navReviewQueue":"Review Queue","navMissingDocuments":"不足ドキュメント","heroTitle":"デザインシステムドキュメント","heroLead":"この静的リファレンスは <code>design-system/</code> の Markdown と <code>tokens/</code> CSS カスタムプロパティから生成されました。","pillGenerated":"生成","pillDocuments":"件のドキュメント","pillTokens":"件の tokens","summaryAriaLabel":"ドキュメント概要","statDocuments":"デザインシステムドキュメント","statTokens":"Token 総数","statTokenRef":"Reference tokens","statTokenSys":"System tokens","statTokenComp":"Component tokens","statMissing":"不足している想定ドキュメント","tokenRef":"Reference Tokens","tokenSys":"System Tokens","tokenComp":"Component Tokens","tokenColumnName":"Token","tokenColumnValue":"値","tokenColumnResolved":"解決値","noTokensFound":"tokens が見つかりません。","missingDocumentsTitle":"不足ドキュメント","missingDocumentsLead":"このパッケージで次の想定デザインシステムドキュメントが見つかりませんでした。","componentPrefix":"コンポーネント：","docKickstart":"Kickstart","docSessionState":"Session 状態","docIntegrationReview":"Integration Review","docEvidenceMap":"Evidence Map","docDesignPrinciples":"デザイン原則","docDesignElements":"デザイン要素","docTokenArchitecture":"Token アーキテクチャ","docComponentInventory":"コンポーネント一覧","docComponentSpecTemplate":"コンポーネント仕様テンプレート","docInteractionStates":"インタラクション状態","docPageComposition":"ページ構成","docAntiAiStyleRules":"Anti-AI スタイルルール"}};
+
+  const buttons = Array.from(document.querySelectorAll("[data-language-button]"));
+
+  function setLanguage(language) {
+    const messages = copy[language] || copy[DEFAULT_LOCALE];
+    document.documentElement.lang = messages.htmlLang;
+    document.title = messages.pageTitle;
+
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      const value = messages[node.dataset.i18n];
+      if (typeof value !== "string") return;
+      if (node.dataset.i18nHtml === "true") {
+        node.innerHTML = value;
+      } else {
+        node.textContent = value;
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-template]").forEach((node) => {
+      if (node.dataset.i18nTemplate === "component" && node.dataset.i18nName) {
+        node.textContent = (messages.componentPrefix || "") + node.dataset.i18nName;
+      }
+    });
+
+    buttons.forEach((button) => {
+      const selected = button.dataset.languageButton === language;
+      button.setAttribute("aria-selected", String(selected));
+    });
+
+    try {
+      localStorage.setItem(STORAGE_KEY, language);
+    } catch (_error) {
+      /* ignore storage failures */
+    }
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setLanguage(button.dataset.languageButton);
+    });
+  });
+
+  let initial = DEFAULT_LOCALE;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored && copy[stored]) initial = stored;
+  } catch (_error) {
+    /* ignore storage failures */
+  }
+  setLanguage(initial);
+})();
+</script>
+</body>
+</html>

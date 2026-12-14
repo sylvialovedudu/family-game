@@ -22,14 +22,10 @@ export function Hints({
   if (available.length === 0) return null
   return (
     <div className="hint-row">
-      {available.slice(0, shown).map((hint, index) => (
-        <p key={`${hint}-${index}`} className="hint">
-          提示 {index + 1}：{hint}
-        </p>
-      ))}
+      {shown > 0 ? <p className="hint">提示：{available[0]}</p> : null}
       {shown < available.length ? (
         <button type="button" className="btn ghost" onClick={onReveal}>
-          顯示提示 {shown + 1}
+          顯示提示
         </button>
       ) : null}
     </div>

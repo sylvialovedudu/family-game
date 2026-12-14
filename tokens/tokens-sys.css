@@ -1,0 +1,60 @@
+/* System tokens map shared semantic roles to reference tokens only. */
+
+:root {
+  --md-sys-color-primary: var(--md-ref-color-coral-46);
+  --md-sys-color-primary-hovered: var(--md-ref-color-coral-20);
+  --md-sys-color-primary-pressed: var(--md-ref-color-coral-10);
+  --md-sys-color-on-primary: var(--md-ref-color-neutral-100);
+  --md-sys-color-secondary: var(--md-ref-color-yellow-70);
+  --md-sys-color-on-secondary: var(--md-ref-color-neutral-12);
+  --md-sys-color-tertiary: var(--md-ref-color-green-40);
+  --md-sys-color-on-tertiary: var(--md-ref-color-neutral-100);
+  --md-sys-color-background: var(--md-ref-color-neutral-35);
+  --md-sys-color-on-background: var(--md-ref-color-neutral-100);
+  --md-sys-color-surface: var(--md-ref-color-neutral-98);
+  --md-sys-color-on-surface: var(--md-ref-color-neutral-12);
+  --md-sys-color-surface-variant: var(--md-ref-color-neutral-96);
+  --md-sys-color-on-surface-variant: var(--md-ref-color-neutral-12);
+  --md-sys-color-surface-container: var(--md-ref-color-neutral-100);
+  --md-sys-color-on-surface-container: var(--md-ref-color-neutral-12);
+  --md-sys-color-surface-container-high: var(--md-ref-color-neutral-94);
+  --md-sys-color-on-surface-container-high: var(--md-ref-color-neutral-12);
+  --md-sys-color-inverse: var(--md-ref-color-neutral-12);
+  --md-sys-color-on-inverse: var(--md-ref-color-neutral-98);
+  --md-sys-color-outline: var(--md-ref-color-neutral-15);
+  --md-sys-color-outline-variant: var(--md-ref-color-neutral-60);
+  --md-sys-color-success: var(--md-ref-color-green-40);
+  --md-sys-color-on-success: var(--md-ref-color-neutral-100);
+  --md-sys-color-warning: var(--md-ref-color-yellow-70);
+  --md-sys-color-on-warning: var(--md-ref-color-neutral-12);
+
+  --md-sys-font-family: var(--md-ref-font-sans);
+  --md-sys-font-weight-regular: var(--md-ref-font-400);
+  --md-sys-font-weight-bold: var(--md-ref-font-700);
+  --md-sys-size-type-label: var(--md-ref-size-type-12);
+  --md-sys-size-type-body: var(--md-ref-size-type-14);
+  --md-sys-size-type-title: var(--md-ref-size-type-16);
+  --md-sys-size-type-headline: var(--md-ref-size-type-18);
+  --md-sys-size-type-display: var(--md-ref-size-type-24);
+  --md-sys-size-type-brand: var(--md-ref-size-type-28);
+  --md-sys-size-line-tight: var(--md-ref-size-line-120);
+  --md-sys-size-line-body: var(--md-ref-size-line-170);
+  --md-sys-size-line-ui: var(--md-ref-size-line-145);
+
+  --md-sys-size-space-xs: var(--md-ref-size-space-4);
+  --md-sys-size-space-sm: var(--md-ref-size-space-8);
+  --md-sys-size-space-md: var(--md-ref-size-space-12);
+  --md-sys-size-space-lg: var(--md-ref-size-space-16);
+  --md-sys-size-space-xl: var(--md-ref-size-space-24);
+  --md-sys-size-space-2xl: var(--md-ref-size-space-32);
+  --md-sys-size-radius-sm: var(--md-ref-size-radius-8);
+  --md-sys-size-radius-md: var(--md-ref-size-radius-12);
+  --md-sys-size-radius-lg: var(--md-ref-size-radius-20);
+  --md-sys-size-radius-full: var(--md-ref-size-radius-999);
+  --md-sys-size-stroke-sm: var(--md-ref-size-stroke-2);
+  --md-sys-size-stroke-lg: var(--md-ref-size-stroke-4);
+  --md-sys-size-control: var(--md-ref-size-control-40);
+  --md-sys-shadow-raised: var(--md-ref-shadow-raised);
+  --md-sys-opacity-disabled: var(--md-ref-opacity-45);
+  --md-sys-motion-instant: var(--md-ref-motion-duration-0);
+}

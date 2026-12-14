@@ -1,8 +1,10 @@
-export const DECADES = ['1960', '1970', '1980', '1990', '2000', '2010'] as const
-
-export type Decade = (typeof DECADES)[number]
 export type TeamCount = 2 | 3 | 4
-export type PictureKind = 'tvb' | 'hongkong'
+export type PictureKind = 'tvb' | 'hongkong' | 'name'
+export type GameKind = PictureKind
+export const ROUND_SIZES = [5, 10, 20] as const
+export type RoundSize = (typeof ROUND_SIZES)[number]
+export const TIME_PRESETS = [60, 180, 300] as const
+export type TimePreset = (typeof TIME_PRESETS)[number]
 
 export type PictureQuestion = {
   id: string
@@ -11,25 +13,17 @@ export type PictureQuestion = {
   hints: string[]
   mediaId: string
   fileName: string
+  publicPath?: string
 }
 
-export type SongQuestion = {
-  id: string
-  kind: 'song'
-  decade: Decade
-  title: string
-  artist: string
-  hints: string[]
-  mediaId: string
-  fileName: string
-}
-
-export type Question = PictureQuestion | SongQuestion
+export type Question = PictureQuestion
 
 export type Settings = {
   teamCount: TeamCount
   teamNames: [string, string, string, string]
-  seconds: number
+  seconds: TimePreset
+  timed: boolean
+  roundSize: RoundSize
   totals: [number, number, number, number]
 }
 
@@ -37,20 +31,23 @@ export const DEFAULT_SETTINGS: Settings = {
   teamCount: 2,
   teamNames: ['紅隊', '藍隊', '綠隊', '橙隊'],
   seconds: 60,
+  timed: true,
+  roundSize: 10,
   totals: [0, 0, 0, 0],
 }
 
-export const DECADE_LABEL: Record<Decade, string> = {
-  '1960': '1960 年代',
-  '1970': '1970 年代',
-  '1980': '1980 年代',
-  '1990': '1990 年代',
-  '2000': '2000 年代',
-  '2010': '2010 年代',
+export const GAME_TITLE: Record<PictureKind, string> = {
+  tvb: '猜 TVB 劇集',
+  hongkong: '猜舊時香港',
+  name: '猜我的名字',
 }
 
-export function isDecade(value: unknown): value is Decade {
-  return typeof value === 'string' && (DECADES as readonly string[]).includes(value)
+export function isRoundSize(value: unknown): value is RoundSize {
+  return typeof value === 'number' && (ROUND_SIZES as readonly number[]).includes(value)
+}
+
+export function isTimePreset(value: unknown): value is TimePreset {
+  return typeof value === 'number' && (TIME_PRESETS as readonly number[]).includes(value)
 }
 
 export function isQuestion(value: unknown): value is Question {
@@ -59,17 +56,17 @@ export function isQuestion(value: unknown): value is Question {
   if (typeof item.id !== 'string' || typeof item.mediaId !== 'string') return false
   if (typeof item.fileName !== 'string' || !Array.isArray(item.hints)) return false
   if (!item.hints.every((hint) => typeof hint === 'string')) return false
-  if (item.kind === 'tvb' || item.kind === 'hongkong') {
+  if (item.publicPath !== undefined && typeof item.publicPath !== 'string') return false
+  if (item.kind === 'tvb' || item.kind === 'hongkong' || item.kind === 'name') {
     return typeof item.answer === 'string'
-  }
-  if (item.kind === 'song') {
-    return typeof item.title === 'string' && typeof item.artist === 'string' && isDecade(item.decade)
   }
   return false
 }
 
+export const MAX_HINTS_PER_QUESTION = 1
+
 export function cleanHints(hints: string[]) {
-  return hints.map((hint) => hint.trim()).filter(Boolean).slice(0, 3)
+  return hints.map((hint) => hint.trim()).filter(Boolean).slice(0, MAX_HINTS_PER_QUESTION)
 }
 
 export function formatDuration(totalSeconds: number) {

@@ -3,41 +3,40 @@ import { Button } from '../components/Button'
 import { MediaThumb } from '../components/QuestionPicker'
 import { Field } from '../components/Scoreboard'
 import { useGameState } from '../state'
-import {
-  cleanHints,
-  DECADE_LABEL,
-  DECADES,
-  type Decade,
-  type PictureKind,
-  type Question,
-} from '../types'
+import { cleanHints, type PictureKind, type Question } from '../types'
 
-type LibraryTab = PictureKind | 'song'
+type LibraryTab = PictureKind
 
 const TABS: { id: LibraryTab; label: string }[] = [
   { id: 'tvb', label: 'TVB 劇集' },
   { id: 'hongkong', label: '舊時香港' },
-  { id: 'song', label: '歌曲' },
+  { id: 'name', label: '猜名字' },
 ]
+
+const ANSWER_LABEL: Record<PictureKind, string> = {
+  tvb: '劇名',
+  hongkong: '地名',
+  name: '名字',
+}
 
 export function LibraryScreen({
   initialTab,
   onBack,
+  backLabel = '返回主頁',
 }: {
   initialTab: LibraryTab
   onBack: () => void
+  backLabel?: string
 }) {
   const { questions, saveQuestion, deleteQuestion } = useGameState()
   const [tab, setTab] = useState<LibraryTab>(initialTab)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [answer, setAnswer] = useState('')
-  const [title, setTitle] = useState('')
-  const [artist, setArtist] = useState('')
-  const [decade, setDecade] = useState<Decade>('1980')
-  const [hints, setHints] = useState(['', '', ''])
+  const [hint, setHint] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [existingMediaId, setExistingMediaId] = useState<string | null>(null)
   const [existingFileName, setExistingFileName] = useState('')
+  const [existingPublicPath, setExistingPublicPath] = useState<string | undefined>()
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [pendingDelete, setPendingDelete] = useState<string | null>(null)
@@ -48,64 +47,49 @@ export function LibraryScreen({
   function resetForm() {
     setEditingId(null)
     setAnswer('')
-    setTitle('')
-    setArtist('')
-    setDecade('1980')
-    setHints(['', '', ''])
+    setHint('')
     setFile(null)
     setExistingMediaId(null)
     setExistingFileName('')
+    setExistingPublicPath(undefined)
     setError('')
     setFormKey((current) => current + 1)
   }
 
   function edit(question: Question) {
     setEditingId(question.id)
-    setHints([question.hints[0] ?? '', question.hints[1] ?? '', question.hints[2] ?? ''])
+    setAnswer(question.answer)
+    setHint(question.hints[0] ?? '')
     setExistingMediaId(question.mediaId)
     setExistingFileName(question.fileName)
+    setExistingPublicPath(question.publicPath)
     setFile(null)
     setError('')
-    if (question.kind === 'song') {
-      setTitle(question.title)
-      setArtist(question.artist)
-      setDecade(question.decade)
-      setAnswer('')
-    } else {
-      setAnswer(question.answer)
-      setTitle('')
-      setArtist('')
-    }
   }
 
   async function onSave() {
     setError('')
     if (!file && !existingMediaId) {
-      setError(tab === 'song' ? '請選擇歌曲檔案。' : '請選擇相片。')
+      setError('請選擇相片。')
       return
     }
-    if (tab === 'song') {
-      if (!title.trim() || !artist.trim()) {
-        setError('請填歌名和歌手。')
-        return
-      }
-    } else if (!answer.trim()) {
-      setError(tab === 'tvb' ? '請填劇名。' : '請填地名。')
+    if (!answer.trim()) {
+      setError(`請填${ANSWER_LABEL[tab]}。`)
       return
     }
 
-    const mediaId = existingMediaId ?? crypto.randomUUID()
+    const replacingMedia = Boolean(file)
+    const mediaId = replacingMedia ? crypto.randomUUID() : (existingMediaId ?? crypto.randomUUID())
     const fileName = file?.name ?? existingFileName
-    const shared = {
+    const question: Question = {
       id: editingId ?? crypto.randomUUID(),
-      hints: cleanHints(hints),
+      kind: tab,
+      answer: answer.trim(),
+      hints: tab === 'name' ? [] : cleanHints([hint]),
       mediaId,
       fileName,
+      ...(replacingMedia ? {} : existingPublicPath ? { publicPath: existingPublicPath } : {}),
     }
-    const question: Question =
-      tab === 'song'
-        ? { ...shared, kind: 'song', decade, title: title.trim(), artist: artist.trim() }
-        : { ...shared, kind: tab, answer: answer.trim() }
 
     setSaving(true)
     try {
@@ -122,12 +106,14 @@ export function LibraryScreen({
     <div className="page">
       <div className="choice-row" style={{ marginBottom: '1.5rem' }}>
         <Button variant="ghost" onClick={onBack}>
-          返回主頁
+          {backLabel}
         </Button>
       </div>
       <header className="hero">
         <h1>題庫</h1>
-        <p className="lede">匯入你們自己有權使用的相片和歌曲。每題最多三個提示。</p>
+        <p className="lede">
+          三個遊戲都已內建題目。也可修改或新增。「猜我的名字」沒有提示。
+        </p>
       </header>
       <div className="library-tabs" role="tablist">
         {TABS.map((item) => (
@@ -152,58 +138,25 @@ export function LibraryScreen({
           }}
         >
           <h2 className="section-title">{editingId ? '修改題目' : '加入題目'}</h2>
-          {tab === 'song' ? (
-            <>
-              <Field label="年代">
-                <select value={decade} onChange={(event) => setDecade(event.target.value as Decade)}>
-                  {DECADES.map((item) => (
-                    <option key={item} value={item}>
-                      {DECADE_LABEL[item]}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="歌名">
-                <input value={title} onChange={(event) => setTitle(event.target.value)} />
-              </Field>
-              <Field label="歌手">
-                <input value={artist} onChange={(event) => setArtist(event.target.value)} />
-              </Field>
-              <Field label="歌曲檔案">
-                <input
-                  key={`audio-${formKey}`}
-                  type="file"
-                  accept="audio/*"
-                  onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-                />
-              </Field>
-            </>
-          ) : (
-            <>
-              <Field label={tab === 'tvb' ? '劇名' : '地名'}>
-                <input value={answer} onChange={(event) => setAnswer(event.target.value)} />
-              </Field>
-              <Field label="相片">
-                <input
-                  key={`image-${formKey}`}
-                  type="file"
-                  accept="image/*"
-                  onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-                />
-              </Field>
-            </>
-          )}
+          <Field label={ANSWER_LABEL[tab]}>
+            <input value={answer} onChange={(event) => setAnswer(event.target.value)} />
+          </Field>
+          <Field label={tab === 'name' ? '物品或食物相片' : '相片'}>
+            <input
+              key={`image-${formKey}`}
+              type="file"
+              accept="image/*"
+              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+            />
+          </Field>
           {existingFileName ? <p className="meta">目前檔案：{existingFileName}</p> : null}
-          {hints.map((hint, index) => (
-            <Field key={index} label={`提示 ${index + 1}（可留空）`}>
-              <input
-                value={hint}
-                onChange={(event) =>
-                  setHints((current) => current.map((item, hintIndex) => (hintIndex === index ? event.target.value : item)))
-                }
-              />
+          {tab !== 'name' ? (
+            <Field label="提示（可留空）">
+              <input value={hint} onChange={(event) => setHint(event.target.value)} />
             </Field>
-          ))}
+          ) : (
+            <p className="meta">這個遊戲沒有提示，只看相片猜名字。</p>
+          )}
           {error ? <p className="error">{error}</p> : null}
           <div className="split">
             <Button type="submit" disabled={saving}>
@@ -221,16 +174,10 @@ export function LibraryScreen({
           <div className="question-list">
             {visible.map((question) => (
               <article key={question.id} className="question-card">
-                {question.kind === 'song' ? (
-                  <div className="thumb">
-                    <span>歌曲</span>
-                  </div>
-                ) : (
-                  <MediaThumb id={question.mediaId} alt="" />
-                )}
+                <MediaThumb id={question.mediaId} alt="" publicPath={question.publicPath} />
                 <div className="stack">
                   <div>
-                    <h3>{questionLabel(question)}</h3>
+                    <h3>{question.answer}</h3>
                     <p className="meta">{question.fileName}</p>
                   </div>
                   <div className="choice-row">
@@ -262,9 +209,4 @@ export function LibraryScreen({
       </div>
     </div>
   )
-}
-
-function questionLabel(question: Question) {
-  if (question.kind === 'song') return `${question.title} · ${question.artist}`
-  return question.answer
 }

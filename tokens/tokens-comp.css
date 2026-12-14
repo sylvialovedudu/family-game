@@ -1,0 +1,38 @@
+/* Component tokens map component slots to system tokens only. */
+
+:root {
+  /* Primary button */
+  --md-comp-button-color-primary-container-default: var(--md-sys-color-primary);
+  --md-comp-button-color-primary-container-hovered: var(--md-sys-color-primary-hovered);
+  --md-comp-button-color-primary-container-pressed: var(--md-sys-color-primary-pressed);
+  --md-comp-button-color-primary-container-disabled: var(--md-sys-color-outline-variant);
+  --md-comp-button-color-primary-label-default: var(--md-sys-color-on-primary);
+  --md-comp-button-color-primary-label-disabled: var(--md-sys-color-on-surface);
+  --md-comp-button-color-primary-border-default: var(--md-sys-color-outline);
+  --md-comp-button-size-primary-corner-default: var(--md-sys-size-radius-md);
+  --md-comp-button-size-primary-padding-default: var(--md-sys-size-space-lg);
+  --md-comp-button-size-primary-height-default: var(--md-sys-size-control);
+  --md-comp-button-size-primary-label-default: var(--md-sys-size-type-title);
+  --md-comp-button-size-primary-stroke-default: var(--md-sys-size-stroke-sm);
+
+  /* Secondary / cancel button */
+  --md-comp-button-color-secondary-container-default: var(--md-sys-color-surface-container);
+  --md-comp-button-color-secondary-container-hovered: var(--md-sys-color-surface-container-high);
+  --md-comp-button-color-secondary-label-default: var(--md-sys-color-on-surface);
+  --md-comp-button-color-secondary-border-default: var(--md-sys-color-outline);
+  --md-comp-button-size-secondary-corner-default: var(--md-sys-size-radius-md);
+  --md-comp-button-size-secondary-height-default: var(--md-sys-size-control);
+
+  /* Dialog */
+  --md-comp-dialog-color-header-container-default: var(--md-sys-color-primary);
+  --md-comp-dialog-color-header-label-default: var(--md-sys-color-on-primary);
+  --md-comp-dialog-color-body-container-default: var(--md-sys-color-surface);
+  --md-comp-dialog-color-body-label-default: var(--md-sys-color-on-surface);
+  --md-comp-dialog-color-scrim-container-default: var(--md-sys-color-background);
+  --md-comp-dialog-color-border-default: var(--md-sys-color-outline);
+  --md-comp-dialog-size-corner-default: var(--md-sys-size-radius-lg);
+  --md-comp-dialog-size-stroke-default: var(--md-sys-size-stroke-lg);
+  --md-comp-dialog-size-padding-default: var(--md-sys-size-space-xl);
+  --md-comp-dialog-shadow-container-default: var(--md-sys-shadow-raised);
+  --md-comp-dialog-size-title-default: var(--md-sys-size-type-headline);
+}
