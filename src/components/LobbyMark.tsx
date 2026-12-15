@@ -7,9 +7,11 @@ export function LobbyMark() {
   const eyesRef = useRef<SVGGElement>(null)
 
   useEffect(() => {
-    const svg = svgRef.current
-    const eyes = eyesRef.current
-    if (!svg || !eyes) return
+    const svgNode = svgRef.current
+    const eyesNode = eyesRef.current
+    if (!svgNode || !eyesNode) return
+    const svg: SVGSVGElement = svgNode
+    const eyes: SVGGElement = eyesNode
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const target = { x: 0, y: 0 }
