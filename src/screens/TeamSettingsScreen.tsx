@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '../components/Button'
+import { BackHomeButton, Button } from '../components/Button'
 import { Field, Scoreboard } from '../components/Scoreboard'
 import { useGameState } from '../state'
 import type { TeamCount } from '../types'
@@ -13,9 +13,7 @@ export function TeamSettingsScreen({ onBack }: { onBack: () => void }) {
   return (
     <div className="page">
       <div className="choice-row page-actions">
-        <Button variant="ghost" onClick={onBack}>
-          返回主頁
-        </Button>
+        <BackHomeButton onClick={onBack} />
       </div>
       <header className="hero">
         <h1>隊伍設定</h1>

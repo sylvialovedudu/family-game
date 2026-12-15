@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Button } from '../components/Button'
+import { BackHomeButton, Button } from '../components/Button'
 import { MediaThumb } from '../components/QuestionPicker'
 import { Field } from '../components/Scoreboard'
 import { useGameState } from '../state'
@@ -105,9 +105,7 @@ export function LibraryScreen({
   return (
     <div className="page">
       <div className="choice-row" style={{ marginBottom: '1.5rem' }}>
-        <Button variant="ghost" onClick={onBack}>
-          {backLabel}
-        </Button>
+        {backLabel === '返回主頁' ? <BackHomeButton onClick={onBack} /> : <Button variant="ghost" onClick={onBack}>{backLabel}</Button>}
       </div>
       <header className="hero">
         <h1>題庫</h1>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '../components/Button'
+import { BackHomeButton, Button } from '../components/Button'
 import { Scoreboard } from '../components/Scoreboard'
 import { useGameState } from '../state'
 
@@ -23,9 +23,7 @@ export function MusicPlayScreen({ onHome, onFinish }: { onHome: () => void; onFi
   return (
     <div className="page">
       <div className="choice-row page-actions">
-        <Button variant="ghost" onClick={onHome}>
-          返回主頁
-        </Button>
+        <BackHomeButton onClick={onHome} />
       </div>
       <header className="hero">
         <h1>猜音樂</h1>

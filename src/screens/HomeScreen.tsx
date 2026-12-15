@@ -1,4 +1,5 @@
 import { Button } from '../components/Button'
+import { LobbyMark } from '../components/LobbyMark'
 import type { PictureKind } from '../types'
 
 const GAMES: { kind: PictureKind | 'music'; title: string; copy: string; art: string }[] = [
@@ -17,7 +18,7 @@ const GAMES: { kind: PictureKind | 'music'; title: string; copy: string; art: st
   {
     kind: 'name',
     title: '猜我的名字',
-    copy: '看物品或食物圖片，在時限內猜名字。沒有提示。',
+    copy: '看物品或食物圖片，在時限內猜名字。',
     art: `${import.meta.env.BASE_URL}illustrations/name.png`,
   },
   {
@@ -33,8 +34,10 @@ export type HomeGame = PictureKind | 'music'
 export function HomeScreen({ onPlay }: { onPlay: (kind: HomeGame) => void }) {
   return (
     <div className="page">
-      <header className="hero hero-compact">
-        <h1>今晚玩什麼？</h1>
+      <header className="lobby-intro">
+        <LobbyMark />
+        <img className="lobby-wordmark" src={`${import.meta.env.BASE_URL}illustrations/wordmark.svg`} alt="GOO GOO HA!" />
+        <p>專為屋企人同老友記準備嘅港式懷舊猜謎遊戲，一齊玩吓邊個記性最好</p>
       </header>
 
       <div className="game-grid">
@@ -53,7 +56,6 @@ export function HomeScreen({ onPlay }: { onPlay: (kind: HomeGame) => void }) {
           )
         })}
       </div>
-      <p className="quiet">相片題已內建題庫，可在遊戲設定頁修改。猜音樂不儲存歌，請用 Spotify 播放。</p>
     </div>
   )
 }

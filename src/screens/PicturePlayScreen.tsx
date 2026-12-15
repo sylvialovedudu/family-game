@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { beep } from '../beep'
-import { Button } from '../components/Button'
+import { BackHomeButton, Button } from '../components/Button'
 import { Hints, HostAnswer, TimerDisplay } from '../components/PlayBits'
 import { Scoreboard } from '../components/Scoreboard'
 import { useGameState } from '../state'
@@ -128,9 +128,7 @@ function Intro({
   return (
     <div className="page">
       <div className="choice-row page-actions">
-        <Button variant="ghost" onClick={onHome}>
-          返回主頁
-        </Button>
+        <BackHomeButton onClick={onHome} />
       </div>
       <header className={`hero${onLibrary ? ' hero-play' : ''}`}>
         {onLibrary ? (

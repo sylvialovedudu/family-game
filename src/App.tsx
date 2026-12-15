@@ -7,8 +7,24 @@ import { MusicPlayScreen } from './screens/MusicPlayScreen'
 import { ResultScreen } from './screens/ResultScreen'
 import { TeamSettingsScreen } from './screens/TeamSettingsScreen'
 import { IconFullscreen, IconSettings } from './components/TopBarIcons'
+import { ScreenStage } from './components/ScreenStage'
 import { GAME_TITLE, type PictureKind } from './types'
 import './styles/global.css'
+
+function screenKey(screen: Screen): string {
+  switch (screen.name) {
+    case 'home':
+    case 'teams':
+    case 'music':
+      return screen.name
+    case 'picture':
+      return `picture-${screen.kind}`
+    case 'library':
+      return `library-${screen.tab}-${screen.returnTo?.kind ?? 'home'}`
+    case 'results':
+      return `results-${screen.again}-${screen.exhausted}`
+  }
+}
 
 type Screen =
   | { name: 'home' }
@@ -74,77 +90,72 @@ function Shell() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <button
-          type="button"
-          className="brand"
-          onClick={() => {
-            if (inPlay) return
-            setScreen({ name: 'home' })
-          }}
-        >
-          <span className="brand-name">家庭遊戲</span>
-          <span className="brand-note">舊時香港 · TVB · 猜名字 · 猜音樂</span>
-        </button>
-        {showHeaderTools ? (
+      {showHeaderTools ? (
+        <header className="topbar">
           <div className="topbar-end">
             <button
               type="button"
-              className={`btn icon-btn ghost${screen.name === 'teams' ? ' selected' : ''}`}
+              className={`btn icon-btn${screen.name === 'teams' ? ' selected' : ''}`}
               aria-label="隊伍設定"
               aria-current={screen.name === 'teams' ? 'page' : undefined}
               onClick={() => setScreen({ name: 'teams' })}
             >
               <IconSettings />
             </button>
-            <button type="button" className="btn icon-btn ghost" aria-label={fullscreen ? '結束全螢幕' : '全螢幕'} onClick={toggleFullscreen}>
+            <button type="button" className="btn icon-btn" aria-label={fullscreen ? '結束全螢幕' : '全螢幕'} onClick={toggleFullscreen}>
               <IconFullscreen exit={fullscreen} />
             </button>
           </div>
-        ) : null}
-      </header>
-      {screen.name === 'home' ? (
-        <HomeScreen onPlay={(kind) => setScreen(kind === 'music' ? { name: 'music' } : { name: 'picture', kind })} />
+        </header>
       ) : null}
-      {screen.name === 'teams' ? <TeamSettingsScreen onBack={() => setScreen({ name: 'home' })} /> : null}
-      {screen.name === 'library' ? (
-        <LibraryScreen
-          initialTab={screen.tab}
-          onBack={() => setScreen(screen.returnTo ?? { name: 'home' })}
-          backLabel={screen.returnTo ? '返回遊戲設定' : '返回主頁'}
-        />
-      ) : null}
-      {screen.name === 'picture' ? (
-        <PicturePlayScreen
-          kind={screen.kind}
-          onHome={() => setScreen({ name: 'home' })}
-          onLibrary={() =>
-            setScreen({ name: 'library', tab: screen.kind, returnTo: { name: 'picture', kind: screen.kind } })
-          }
-          onFinish={(scores, total, exhausted) => finish(screen.kind, scores, total, exhausted)}
-        />
-      ) : null}
-      {screen.name === 'music' ? (
-        <MusicPlayScreen onHome={() => setScreen({ name: 'home' })} onFinish={(scores, total) => finish('music', scores, total)} />
-      ) : null}
-      {screen.name === 'results' ? (
-        <ResultScreen
-          title={screen.title}
-          names={names}
-          scores={screen.scores}
-          total={screen.total}
-          exhausted={screen.exhausted}
-          onHome={() => setScreen({ name: 'home' })}
-          onAgain={() => {
-            if (screen.again === 'music') {
-              setScreen({ name: 'music' })
-              return
-            }
-            if (screen.exhausted) resetSeen(screen.again)
-            setScreen({ name: 'picture', kind: screen.again })
-          }}
-        />
-      ) : null}
+      <ScreenStage screenKey={screenKey(screen)} value={screen}>
+        {(current) => (
+          <>
+            {current.name === 'home' ? (
+              <HomeScreen onPlay={(kind) => setScreen(kind === 'music' ? { name: 'music' } : { name: 'picture', kind })} />
+            ) : null}
+            {current.name === 'teams' ? <TeamSettingsScreen onBack={() => setScreen({ name: 'home' })} /> : null}
+            {current.name === 'library' ? (
+              <LibraryScreen
+                initialTab={current.tab}
+                onBack={() => setScreen(current.returnTo ?? { name: 'home' })}
+                backLabel={current.returnTo ? '返回遊戲設定' : '返回主頁'}
+              />
+            ) : null}
+            {current.name === 'picture' ? (
+              <PicturePlayScreen
+                kind={current.kind}
+                onHome={() => setScreen({ name: 'home' })}
+                onLibrary={() =>
+                  setScreen({ name: 'library', tab: current.kind, returnTo: { name: 'picture', kind: current.kind } })
+                }
+                onFinish={(scores, total, exhausted) => finish(current.kind, scores, total, exhausted)}
+              />
+            ) : null}
+            {current.name === 'music' ? (
+              <MusicPlayScreen onHome={() => setScreen({ name: 'home' })} onFinish={(scores, total) => finish('music', scores, total)} />
+            ) : null}
+            {current.name === 'results' ? (
+              <ResultScreen
+                title={current.title}
+                names={names}
+                scores={current.scores}
+                total={current.total}
+                exhausted={current.exhausted}
+                onHome={() => setScreen({ name: 'home' })}
+                onAgain={() => {
+                  if (current.again === 'music') {
+                    setScreen({ name: 'music' })
+                    return
+                  }
+                  if (current.exhausted) resetSeen(current.again)
+                  setScreen({ name: 'picture', kind: current.again })
+                }}
+              />
+            ) : null}
+          </>
+        )}
+      </ScreenStage>
     </div>
   )
 }

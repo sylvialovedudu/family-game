@@ -11,3 +11,14 @@ export function Button({ variant = 'primary', team, className = '', type, ...pro
   const teamClass = variant === 'team' && team ? ` team-${team}` : ''
   return <button type={type ?? 'button'} className={`btn ${variant}${teamClass} ${className}`.trim()} {...props} />
 }
+
+export function BackHomeButton({ onClick, label = '返回主頁' }: { onClick: () => void; label?: string }) {
+  return (
+    <Button variant="ghost" onClick={onClick}>
+      <span className="btn-chevron" aria-hidden="true">
+        &lt;
+      </span>
+      {label}
+    </Button>
+  )
+}
